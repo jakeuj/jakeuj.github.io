@@ -213,3 +213,7 @@
 - [ASP.NET Core 的 HSTS 與 HTTPS 重新導向](HSTS-And-HTTPS-Redirection-In-ASP-NET-Core.md) — 2019-12-18
 
   分清楚 ASP.NET Core 的 UseHttpsRedirection 和 UseHsts，並用 curl 驗證轉址、HSTS 標頭與反向代理設定。
+
+- [.NET HttpClient 的連線重用、DNS 更新與重試](小心.NET-HttpClient.md) — 2019-01-25
+
+  在 .NET 10 用 IHttpClientFactory 或 PooledConnectionLifetime 管理 HttpClient，驗證 TCP 連線重用，並避免重試時重複送出寫入請求。

@@ -555,7 +555,7 @@
             <toc-element topic="HttpClient-GetAsync-PostAsync-GZipStream-RequestHeaders-accept-encoding-gzip.md" />
             <toc-element topic="HSTS-And-HTTPS-Redirection-In-ASP-NET-Core.md" toc-title="HSTS 與 HTTPS 重新導向" />
             <toc-element topic="DotNetCore-HttpClient-User-Agent-And-Encoding.md" toc-title="DotNetCore HttpClient User-Agent &amp; Encoding" />
-            <toc-element topic="小心.NET-HttpClient.md" />
+            <toc-element topic="小心.NET-HttpClient.md" toc-title="HttpClient 連線重用與重試" />
             <toc-element topic="DotNet-Core-高併發壓力測試時-Redis-timeout-exception-(ThreadPool.SetMinThreads).md" />
             <toc-element topic="Visual-Studio-2017-全新安裝之後無法正常開啟-DotNetCore-1.x-專案.md" />
         </toc-element>

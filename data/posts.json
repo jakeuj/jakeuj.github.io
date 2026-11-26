@@ -305,6 +305,14 @@
       "date_basis": "原文首次發表日期 2019-12-18；正式 URL 已依既有公開頁 canonical 確認",
       "updated": "2026-11-26",
       "update_summary": "更正 HSTS 回應標頭與瀏覽器行為，補上 .NET 10 的 Program.cs、反向代理轉址迴圈排查及 curl 驗證。"
+    },
+    {
+      "topic": "小心.NET-HttpClient.md",
+      "url": "https://jakeuj.com/小心-net-httpclient.html",
+      "published": "2019-01-25",
+      "date_basis": "原文首次發表日期 2019-01-25；正式 URL 已依既有公開頁 canonical 確認",
+      "updated": "2026-11-26",
+      "update_summary": "依 .NET 10 改寫 HttpClient 生命週期和 DNS 更新，實測 TCP 連線重用、GET 重試與停用 POST 重試。"
     }
   ],
   "featured": [
