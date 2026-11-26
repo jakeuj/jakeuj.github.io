@@ -81,6 +81,10 @@ Jakeuj 筆記本整理 .NET、ABP、Azure、GCP、Docker、AI 工具、macOS 與
 
   更正 HSTS 回應標頭與瀏覽器行為，補上 .NET 10 的 Program.cs、反向代理轉址迴圈排查及 curl 驗證。
 
+- [Git 的 .gitignore 與 .git/info/exclude 怎麼選](https://jakeuj.com/git-gitignore-和-gitinfoexclude-的區別.html) — 2026-11-26
+
+  改寫 Git 忽略規則與索引的區別，實測規則優先順序、linked worktree 共用 exclude、取消旗標與 sparse-checkout。
+
 - [.NET HttpClient 的連線重用、DNS 更新與重試](小心.NET-HttpClient.md) — 2026-11-26
 
   依 .NET 10 改寫 HttpClient 生命週期和 DNS 更新，實測 TCP 連線重用、GET 重試與停用 POST 重試。
@@ -92,10 +96,6 @@ Jakeuj 筆記本整理 .NET、ABP、Azure、GCP、Docker、AI 工具、macOS 與
 - [SQL Server 服務無法啟動 Error 1069：帳號密碼與 LocalDB 的判斷](MSSQL-Local-Db-服務無法啟動-Error-1069.md) — 2026-11-25
 
   依微軟文件重寫：先分服務帳號類型，再用事件 7038、7041 找原因；更正 LocalDB 不是 Windows 服務，補上 LocalDB 排查與 PowerShell 服務名稱的引號陷阱。
-
-- [用 sshuttle 透過雙網卡 Linux：外網出口與公司內網分流](sshuttle-bypass-restricted-network-via-linux-host.md) — 2026-11-13
-
-  新增直接連外網、只將公司 TCP 與 DNS 送進隧道的模式，補上 Linux 持久路由、DNS 生命週期及 pf 清理驗證。
 
 <!-- publications:end -->
 

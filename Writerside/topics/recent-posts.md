@@ -198,6 +198,10 @@
 
 ## 2023 {#year-2023-1}
 
+- [Git 的 .gitignore 與 .git/info/exclude 怎麼選](https://jakeuj.com/git-gitignore-和-gitinfoexclude-的區別.html) — 2023-12-25
+
+  用 .gitignore 共用規則、用 .git/info/exclude 保留本機規則，並以 git check-ignore 和 git ls-files 找出檔案仍被追蹤的原因。
+
 - [MiniExcel 用樣板產生 Excel：1.x 與 2.0 寫法、串流回傳與常見錯誤](https://jakeuj.com/c-net-excel-miniexcel.html) — 2023-06-13
 
   MiniExcel 用 Excel 樣板產生檔案：1.x 的 SaveAsByTemplate、2.0 的 FillTemplate、API 直接回傳串流、合計公式，以及升級 2.0 的編譯錯誤與 ValueTuple 例外的實測結果。

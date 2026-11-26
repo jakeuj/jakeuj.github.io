@@ -399,8 +399,8 @@
             <toc-element topic="detected-dubious-ownership.md" />
             <toc-element topic="Changing-author-info.md" />
             <toc-element topic="[Git]-stash-和-shelve-的區別.md" />
-            <toc-element topic="[Git]-跳過工作樹以忽略本地變更.md" />
-            <toc-element topic="[Git]-.gitignore-和.gitinfoexclude-的區別.md" />
+            <toc-element topic="[Git]-跳過工作樹以忽略本地變更.md" toc-title="查詢與取消 skip-worktree" />
+            <toc-element topic="[Git]-.gitignore-和.gitinfoexclude-的區別.md" toc-title="Git 忽略規則" />
             <toc-element topic="TortoiseGit-設定不同-Github-帳號.md" />
             <toc-element topic="git-credential-manager-windows.md" toc-title="Git Credential Manager"/>
             <toc-element topic="github-actions-private-submodule-pat.md" toc-title="Actions 私人子模組"/>
