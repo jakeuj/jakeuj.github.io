@@ -553,7 +553,7 @@
             <toc-element topic="圖形驗證服務-hcaptcha-dotnet-core-實作筆記.md" />
             <toc-element topic="信任-Windows-和-macOS-上的-ASP.NET-Core-HTTPS-開發憑證.md" />
             <toc-element topic="HttpClient-GetAsync-PostAsync-GZipStream-RequestHeaders-accept-encoding-gzip.md" />
-            <toc-element topic="HSTS-And-HTTPS-Redirection-In-ASP-NET-Core.md" toc-title="HSTS &amp; HTTPS redirection in ASP.NET Core" />
+            <toc-element topic="HSTS-And-HTTPS-Redirection-In-ASP-NET-Core.md" toc-title="HSTS 與 HTTPS 重新導向" />
             <toc-element topic="DotNetCore-HttpClient-User-Agent-And-Encoding.md" toc-title="DotNetCore HttpClient User-Agent &amp; Encoding" />
             <toc-element topic="小心.NET-HttpClient.md" />
             <toc-element topic="DotNet-Core-高併發壓力測試時-Redis-timeout-exception-(ThreadPool.SetMinThreads).md" />

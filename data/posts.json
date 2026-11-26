@@ -297,6 +297,14 @@
       "date_basis": "原文首次發表日期 2022-03-14；正式 URL 已依既有公開頁 canonical 與 og:url 確認",
       "updated": "2026-11-25",
       "update_summary": "依微軟文件重寫：先分服務帳號類型，再用事件 7038、7041 找原因；更正 LocalDB 不是 Windows 服務，補上 LocalDB 排查與 PowerShell 服務名稱的引號陷阱。"
+    },
+    {
+      "topic": "HSTS-And-HTTPS-Redirection-In-ASP-NET-Core.md",
+      "url": "https://jakeuj.com/hsts-and-https-redirection-in-asp-net-core.html",
+      "published": "2019-12-18",
+      "date_basis": "原文首次發表日期 2019-12-18；正式 URL 已依既有公開頁 canonical 確認",
+      "updated": "2026-11-26",
+      "update_summary": "更正 HSTS 回應標頭與瀏覽器行為，補上 .NET 10 的 Program.cs、反向代理轉址迴圈排查及 curl 驗證。"
     }
   ],
   "featured": [

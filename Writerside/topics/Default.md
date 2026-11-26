@@ -77,6 +77,10 @@ Jakeuj 筆記本整理 .NET、ABP、Azure、GCP、Docker、AI 工具、macOS 與
 
 ## 重大更新
 
+- [ASP.NET Core 的 HSTS 與 HTTPS 重新導向](HSTS-And-HTTPS-Redirection-In-ASP-NET-Core.md) — 2026-11-26
+
+  更正 HSTS 回應標頭與瀏覽器行為，補上 .NET 10 的 Program.cs、反向代理轉址迴圈排查及 curl 驗證。
+
 - [MiniExcel 用樣板產生 Excel：1.x 與 2.0 寫法、串流回傳與常見錯誤](https://jakeuj.com/c-net-excel-miniexcel.html) — 2026-11-25
 
   改以 1.47.1 與 2.0.0 實測重寫：新增 2.0 的 FillTemplate 寫法、API 串流回傳、合計公式、可用型別對照、常見錯誤，以及升級 2.0 的編譯錯誤。
@@ -92,10 +96,6 @@ Jakeuj 筆記本整理 .NET、ABP、Azure、GCP、Docker、AI 工具、macOS 與
 - [AdGuard 不過濾 localhost：User rules 的 $document 例外規則（Mac／Windows）](adguard-localhost-allowlist.md) — 2026-10-24
 
   補上 AdGuard for Windows 實測：||127.0.0.1^ 的 $document 例外擋不住 HTML 改寫，改加 |http://127.0.0.1: 前綴規則後所有 port 才恢復原檔；新增改寫偵測與 PWA 雜湊失敗症狀。
-
-- [Evennia 開發 MUD 遊戲起手筆記](evennia-mud-development.md) — 2026-10-07
-
-  更新 Evennia 6.1.0 與 Python 版本依據、中文文件範圍，補上 uv lock 專案與套件升級流程，串接中文指令及時間狀態實作筆記。
 
 <!-- publications:end -->
 

@@ -207,3 +207,9 @@
 - [SQL Server 服務無法啟動 Error 1069：帳號密碼與 LocalDB 的判斷](MSSQL-Local-Db-服務無法啟動-Error-1069.md) — 2022-03-14
 
   Error 1069 是 Windows 服務無法用設定的帳號登入。依服務帳號判斷密碼要留空或更新，用事件 7038、7041 找原因；LocalDB 不是 Windows 服務，改用 sqllocaldb 排查。
+
+## 2019 {#year-2019-1}
+
+- [ASP.NET Core 的 HSTS 與 HTTPS 重新導向](HSTS-And-HTTPS-Redirection-In-ASP-NET-Core.md) — 2019-12-18
+
+  分清楚 ASP.NET Core 的 UseHttpsRedirection 和 UseHsts，並用 curl 驗證轉址、HSTS 標頭與反向代理設定。
