@@ -2,6 +2,17 @@
 
 <web-summary>整理 AWS CloudWatch Agent 與 AWS.Logger.SeriLog 的設定流程，包含 IAM 權限、EC2 role、SSM Agent、Windows log file 收集與查詢指令。</web-summary>
 
+更新日期：2026-12-01
+
+## EC2 裡的記錄為什麼沒有出現在 CloudWatch？
+
+先找一筆本機上確實存在、且時間明確的記錄，再沿著來源檔案、Agent 設定、EC2 角色、區域及 log group 查找。通常第一個找不到這筆資料的位置，就是接下來該查的層級。
+
+主機的標準監控指標和 Agent 收集的記錄走不同路徑。看到 EC2 有指標，仍須確認 Agent 程序能讀檔並送出資料。原筆記中的畫面與角色名稱僅供辨認流程。 [官方參考：Amazon CloudWatch Agent 文件](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Install-CloudWatch-Agent.html)
+
+接續閱讀：[Ubuntu 主機維護筆記](Ubuntu.md)。
+
+
 紀錄 AWS CloudWatch 的使用方式，是說 AWS 的文件也太碎片化了，沒有一條龍的服務嗎？
 
 目前方向上可分為：

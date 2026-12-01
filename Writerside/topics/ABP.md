@@ -2,6 +2,17 @@
 
 <web-summary>整理 ABP / ABP.IO 開發環境需求、.NET、Node、Yarn、Redis、LocalDB、Studio/Cli 安裝選擇，以及 MAUI workload 注意事項。</web-summary>
 
+更新日期：2026-12-01
+
+## 先選對框架世代與專案模板
+
+早期 ASP.NET Boilerplate 和後來的 ABP Framework 有不同的模板、套件與啟動流程。從手上方案的套件名稱與版本判斷世代，再選文件，可以少走許多舊教學的彎路。
+
+已有專案時，先核對 SDK 與資料庫需求，再啟動遷移工具、登入服務和 API。新建專案則記下產生模板的版本，日後比對設定才有共同基準。 [官方參考：ABP Framework 官方文件](https://abp.io/docs/latest/)
+
+接續閱讀：[ABP.IO 教學索引](abp-io-tutorial-00-index.md)。
+
+
 ASP.NET Boilerplate Project
 
 ## 需求

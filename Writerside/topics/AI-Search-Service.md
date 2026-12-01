@@ -2,6 +2,17 @@
 
 <web-summary>使用 Azure AI Search 建立向量搜尋服務，透過 REST Client 建立 index、上傳 documents 並執行 vector search 的快速入門筆記。</web-summary>
 
+更新日期：2026-12-01
+
+## 先證明能找到一份文件
+
+檢查向量查詢時，可以先放入一份容易辨認的測試資料。依序核對索引裡的向量欄位、產生向量的模型與維度，以及寫入結果。最後只取少量鄰近結果，確認回傳的文件鍵與預期相同。
+
+如果文字查詢查得到、向量查詢卻沒有預期文件，先對照查詢用的向量欄位和模型，不必重建整個搜尋服務。下方的 REST 範例應搭配其指定的 API 版本閱讀。 [官方參考：Microsoft 的向量搜尋概觀](https://learn.microsoft.com/en-us/azure/search/vector-search-overview)
+
+接續閱讀：[Azure 開發筆記](Azure.md)。
+
+
 Azure 提供向量搜尋服務
 
 ## 服務介紹

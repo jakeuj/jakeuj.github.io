@@ -1,5 +1,18 @@
 # CI/CD
 
+<web-summary>原筆記把 AuthServer 與 Host API 分開部署。</web-summary>
+
+更新日期：2026-12-01
+
+## 從哪個部署階段開始查
+
+原筆記把 AuthServer 與 Host API 分開部署。查問題時先記下出錯的工作、對應的專案與發佈產物。建置完成只表示程式可編譯，還需要看到新部署的程序啟動，才能判斷是推送、組態還是應用程式本身出錯。
+
+若首頁正常而登入失敗，可以先比較兩個服務所用的公開位址、環境名稱和時間戳，再核對身分驗證服務的記錄。分享部署日誌時只保留要比對的欄位與錯誤類別。 [官方參考：Azure App Service 的部署方式](https://learn.microsoft.com/en-us/azure/app-service/deploy-best-practices)
+
+接續閱讀：[App Service 發佈與啟動排查](Azure-App-Service-Deploy.md)。
+
+
 在部屬中心可以選擇 Github Actions，這樣就可以自動化部屬。
 
 ## OpenIddict 憑證問題

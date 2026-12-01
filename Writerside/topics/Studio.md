@@ -2,6 +2,17 @@
 
 <web-summary>整理 ABP Studio 建立專案前的 .NET、Node、Yarn、Docker 需求，以及 Redis docker network、Rider PowerShell、WireGuard 與安裝注意事項。</web-summary>
 
+更新日期：2026-12-01
+
+## 建立 ABP 專案後，先確認哪個程序沒有起來
+
+把環境分成三部分：IDE 建置的 .NET 程序、前端工具，以及資料庫或 Redis 等相依服務。先從產生的方案確認實際使用哪些，再個別查看其啟動記錄。
+
+例如資料遷移成功，並不代表身分驗證站台也能連上快取。先找第一個失敗程序的連線目的地，再判斷位址是由作業系統還是容器網路解析。原紀錄中的 Node.js 版號只對應當時的模板。 [官方參考：ABP Studio 文件](https://abp.io/docs/latest/studio)
+
+接續閱讀：[按啟動專案核對設定](ABP-App-Settings.md)。
+
+
 ABP 最近整了一個圖形化介面工具箱，叫做 [ABP Studio](https://abp.io/studio)，可以用來快速建立專案、模組、頁面、服務等等。
 
 ## 需求

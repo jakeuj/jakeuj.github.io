@@ -2,6 +2,17 @@
 
 <web-summary>整理 macOS 與 Ubuntu 安裝 Ollama、執行 DeepSeek R1、呼叫本機 API，以及用 OLLAMA_HOST 開放外部連線的設定方式。</web-summary>
 
+更新日期：2026-12-01
+
+## 先從本機確認模型與 API
+
+先用 ollama list 確認模型名稱，再把同一個名稱帶進本機 API 的測試請求。若命令列能產生文字而客戶端失敗，先分辨是位置、模型名稱還是回應串流的解析方式。
+
+本機與其他裝置的使用情境不同。將服務開放給別的裝置前，先確認網路範圍和存取控制。舊範例中的模型名稱只對應當時已下載的模型。 [官方參考：Ollama API 文件](https://docs.ollama.com/api/introduction)
+
+接續閱讀：[Apple Silicon 的本機推論工具比較](apple-silicon-mlx-local-llm-tools.md)。
+
+
 安裝 Ollama 執行 DeepSeek R1 (預設是 8B 模型)
 
 ## 安裝

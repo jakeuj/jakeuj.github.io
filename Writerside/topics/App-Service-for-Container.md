@@ -1,5 +1,18 @@
 # App Service for Container
 
+<web-summary>先記下部署的映像名稱和標籤，確認 App Service 有權向登錄取用該映像。</web-summary>
+
+更新日期：2026-12-01
+
+## 區分映像下載失敗與容器啟動失敗
+
+先記下部署的映像名稱和標籤，確認 App Service 有權向登錄取用該映像。若記錄已顯示下載完成，下一步才查啟動命令、程序正在監聽的埠和應用程式日誌。
+
+控制台或部署工作顯示成功後，仍應從正式入口呼叫一條已知路徑。若要比對兩次部署，保留能對應映像內容的版本資訊，避免同一標籤後來指到別的版本。 [官方參考：Microsoft 的 App Service 自訂容器文件](https://learn.microsoft.com/en-us/azure/app-service/configure-custom-container)
+
+接續閱讀：[一般 App Service 的部署診斷](Azure-App-Service-Deploy.md)。
+
+
 建立 App service for Container 的時候，部署裡面選不到 Github Actions
 
 所以這邊筆記下從 Github Actions 部署到 Azure App Service for Container 的步驟。

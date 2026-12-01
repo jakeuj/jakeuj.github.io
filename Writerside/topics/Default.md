@@ -99,9 +99,11 @@ Jakeuj 筆記本整理 .NET、ABP、Azure、GCP、Docker、AI 工具、macOS 與
 
 <!-- publications:end -->
 
-## 關於 Jakeuj
+## 關於 Jakeuj {id="about-jakeuj"}
 
-我在這裡分享開發工具、雲端服務與日常實作的技術筆記。
+我在這裡分享開發工具、雲端服務與日常實作的技術筆記。較早的文章首發於點部落，整理後的全文與後續更正在 jakeuj.com。
+
+閱讀舊環境的操作時，可以先核對文中記錄的版本。重新跑過的例子會交代測試環境；只能依歷史記錄或官方文件核對的步驟，會在文內說明依據。
 
 - [作品與開源專案](Side-Projects.md)
 - [相關連結](links.md)

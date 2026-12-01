@@ -1,5 +1,18 @@
 # Mac
 
+<web-summary>同一台 Apple Silicon 可以執行原生程式，也可能透過相容層執行舊工具。</web-summary>
+
+更新日期：2026-12-01
+
+## 從執行架構選擇遊戲與開發工具
+
+同一台 Apple Silicon 可以執行原生程式，也可能透過相容層執行舊工具。遇到啟動異常時，先確認應用程式的架構、使用的相容層，以及實際叫到的工具路徑。
+
+下方保留舊有安裝紀錄。現在若處理 CrossOver 的圖形問題或本機推論工具，分別參考對應的新筆記，再決定是否仍需要舊版安裝步驟。 [官方參考：Apple 的 Rosetta 說明](https://support.apple.com/en-us/102527)
+
+接續閱讀：[CrossOver 的 DLSS 與 MetalFX](crossover-dlss-metalfx-d3dmetal.md)。
+
+
 記錄台版嘗試跑 Macbook M4 的過程
 
 ## XIV ON MAC

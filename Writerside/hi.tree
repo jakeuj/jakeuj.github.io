@@ -480,7 +480,7 @@
             <toc-element topic="如何在-Angular-CLI-建立的-Angular-2-開發環境呼叫遠端-RESTful-APIs.md" />
             <toc-element topic="Angular-Application.md" />
         </toc-element>
-        <toc-element toc-title="JetBrains 相關工具">
+        <toc-element topic="JetBrains.md" toc-title="JetBrains 相關工具">
             <toc-element topic="AI-Commits-Plugin.md" />
             <toc-element topic="Docker-Registry-settings.md" />
             <toc-element topic="PyCharm.md">

@@ -1,5 +1,18 @@
 # Azure App Service Deploy
 
+<web-summary>先從部署記錄確認成品與預期的版本一致，再核對應用程式啟動記錄與測試路徑。</web-summary>
+
+更新日期：2026-12-01
+
+## 檔案已經部署，為什麼仍然是 404？
+
+先從部署記錄確認成品與預期的版本一致，再核對應用程式啟動記錄與測試路徑。部署端的成功訊息無法代替對站台入口的驗證。
+
+只有 API 的專案可能沒有根路徑頁面。用一個已知存在的路由測試，記下回應時間和狀態碼，再從應用程式記錄找相同時間的請求。 [官方參考：Microsoft 的 App Service 診斷記錄](https://learn.microsoft.com/en-us/azure/app-service/troubleshoot-diagnostic-logs)
+
+接續閱讀：[容器部署的映像與啟動命令](App-Service-for-Container.md)。
+
+
 第一次直接從 VS 2022 布署到 Azure App Service 時，會遇到一些問題，這邊做一個紀錄。
 
 ## 結論
