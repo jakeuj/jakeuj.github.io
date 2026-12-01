@@ -2,41 +2,8 @@
 
 > 首次發表：2023-01-13
 
----
+在應用服務將物件寫成 JSON 時，先決定輸出的契約，再選序列化器。ABP 的 IJsonSerializer 讓呼叫端沿用模組設定。若契約包含日期或可為空的欄位，可以用固定測試資料序列化，再透過同一組設定讀回來，核對時區、欄位名稱與空值。
 
-簡介 ABP JSON
+自動測試若只比較縮排或屬性排列順序，容易把無關差異當成失敗。外部 API 在意的是實際欄位及值，適合以解析後的 JSON 做斷言。
 
-## 結論
-
-```
-public class ProductManager
-{
-    public IJsonSerializer JsonSerializer { get; }
-
-    public ProductManager(IJsonSerializer jsonSerializer)
-    {
-        JsonSerializer = jsonSerializer;
-    }
-
-    public void SendRequest(Product product)
-    {
-        var json=  JsonSerializer.Serialize(product);
-        // Left blank intentionally for demo purposes...
-    }
-}
-```
-
-ABP框架提供了一個使用JSON的抽象.擁有這樣的抽象有一些好處;
-
-- 您可以編寫獨立於庫的代碼。因此，您可以以最少的工作量和代碼更改來更改基礎庫。
-- 您可以使用ABP中定義的預訂轉換器，而無需擔心底層庫的內部細節.
-
-> JSON 序列化系統使用 Volo.Abp.Json NuGet 包實現
->
-> （[Volo.Abp.Json.SystemTextJson](https://www.nuget.org/packages/Volo.Abp.Json.SystemTextJson) 是預設實現）。
->
-> 大多數情況下，您不需要手動[安裝它](https://abp.io/package-detail/Volo.Abp.Json)，因為它預裝了[應用程式啟動範本](https://docs.abp.io/zh-Hans/abp/latest/Startup-Templates/Application)。
-
-### 參照
-
-[JSON |文檔中心|總部基地。IO (abp.io)](https://docs.abp.io/zh-Hans/abp/latest/JSON)
+[ABP 官方文件與歷史範例](https://github.com/abpframework/abp/blob/7.3.0/docs/en/JSON.md)

@@ -77,6 +77,10 @@ Jakeuj 筆記本整理 .NET、ABP、Azure、GCP、Docker、AI 工具、macOS 與
 
 ## 重大更新
 
+- [ABP.IO WEB應用程式框架 授權](ABP.IO-WEB應用程式框架-授權.md) — 2026-12-01
+
+  改用 BookStore 新增圖書的授權案例，從權限定義、角色與服務端檢查說明如何驗證授權。
+
 - [Windows Update 0x8024401C：從更新來源查逾時原因](Windows-Update-Error-Code-0x8024401c.md) — 2026-12-01
 
   移除刪除更新原則的舊建議，依微軟文件區分 HTTP 408、名稱解析與 Proxy 驗證，補上 WSUS 掃描來源及連線檢查。
@@ -92,10 +96,6 @@ Jakeuj 筆記本整理 .NET、ABP、Azure、GCP、Docker、AI 工具、macOS 與
 - [.NET HttpClient 的連線重用、DNS 更新與重試](小心.NET-HttpClient.md) — 2026-11-26
 
   依 .NET 10 改寫 HttpClient 生命週期和 DNS 更新，實測 TCP 連線重用、GET 重試與停用 POST 重試。
-
-- [MiniExcel 用樣板產生 Excel：1.x 與 2.0 寫法、串流回傳與常見錯誤](https://jakeuj.com/c-net-excel-miniexcel.html) — 2026-11-25
-
-  改以 1.47.1 與 2.0.0 實測重寫：新增 2.0 的 FillTemplate 寫法、API 串流回傳、合計公式、可用型別對照、常見錯誤，以及升級 2.0 的編譯錯誤。
 
 <!-- publications:end -->
 

@@ -214,6 +214,10 @@
 
 ## 2021 {#year-2021-1}
 
+- [ABP.IO WEB應用程式框架 授權](ABP.IO-WEB應用程式框架-授權.md) — 2021-07-26
+
+  用書店的新增圖書功能連起 ABP 的權限定義、角色授權和應用服務檢查，再用兩種身分驗證 API。
+
 - [Windows Update 0x8024401C：從更新來源查逾時原因](Windows-Update-Error-Code-0x8024401c.md) — 2021-03-17
 
   Windows Update 回報 0x8024401C 時，先辨認裝置向 WSUS 或 Microsoft 掃描更新，再分別檢查 DNS、連接埠、Proxy 和更新記錄。

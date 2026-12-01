@@ -2,27 +2,7 @@
 
 > 首次發表：2023-01-13
 
----
-
-筆記一下存檔的步驟
-
-## 簡介
-
-ABP 存檔使用兩個部份來達成
-
-1. [BLOB Storing](https://docs.abp.io/zh-Hans/abp/latest/Blob-Storing)
-   提供 IBlobContainer 介面來提供存檔的抽象方法
-   建議安裝到領域層：讓領域服務可以進行檔案處理
-2. [BLOB Storing Provider](https://docs.abp.io/en/abp/latest/Blob-Storing-File-System)
-   實作實際要存放的位置
-   (目前是安裝到Host專案與TestBase專案)
-   ABP框架已經有以下存儲提供程序的實現：
-   - File System：將BLOB作為標準檔案儲存在本地文件系統的資料夾中
-   - Database：將BLOB存儲在資料庫中
-   - Azure：將BLOB存儲在 Azure BLOB storage中
-   - Aliyun：將BLOB存儲在Aliyun Storage Service中
-   - Minio：將BLOB存儲在MinIO Object storage中
-   - Aws：將BLOB存儲在Amazon Simple Storage Service中
+選用檔案系統提供者時，應用服務讀寫的是 Blob 名稱，Host 才決定實體儲存位置。只把介面套件裝到應用層，還不足以讓正式 Host 寫入檔案。
 
 ### BLOB Storing
 
@@ -118,3 +98,5 @@ TestBaseModule
 [Blob Storing File System | Documentation Center | ABP.IO](https://docs.abp.io/en/abp/latest/Blob-Storing-File-System)
 
 [EasyAbp/FileManagement](https://github.com/EasyAbp/FileManagement)
+
+[ABP 官方文件與歷史範例](https://github.com/abpframework/abp/blob/6.0.0/docs/zh-Hans/Blob-Storing.md)

@@ -49,24 +49,7 @@ https://abp.io/get-started
 
 ---
 
-這邊簡單稍微介紹一下 DDD 分層
-
-![這邊簡單稍微介紹一下 DDD 分層](dotblogs-87bcc78e-1626343159.jpg)
-
-DDD 將業務邏輯分為兩層,分別為 領域(Domain) 層和 應用(Application) 層,它們包含不同類型的業務邏輯.
-
-- 領域層:只實現領域業務邏輯,與用例無關.
-- 應用層:基於領域層來實現滿足用例的業務邏輯.用例可以看作是用戶界面(UI)或外部應用程序的交互.
-- 展現層(Presentation):包含應用程序的UI元素.
-- 基礎設施層(Infra):通過對第三方庫的集成或抽象,來滿足其它層的非核心業務邏輯的實現.
-
-要說明專案檔之前需要先大概了解一下他們各自的相依性
-
-![要說明專案檔之前需要先大概了解一下他們各自的相依性](dotblogs-87bcc78e-1626343025.jpg)
-
-這邊重點先不放在DDD太多，所以放一張DDD的圖片看能不能稍微體會一下為什麼要這樣相依
-
-![這邊重點先不放在DDD太多，所以放一張DDD的圖片看能不能稍微體會一下為什麼要這樣相依](dotblogs-87bcc78e-1626343151.jpg)
+原範例的 Angular 與 HTTP Host 是分開啟動的。找程式碼時，可以從一個具體修改回推：新增資料欄位先查領域模型與 EF 映射，修改 API 輸入先查 Application.Contracts，改畫面則回前端專案。若只是為了讓內層拿到外層的 DbContext 而想新增反向參考，先看看現有 Repository 介面是否已能表達這個操作。
 
 總之因為DDD內圈不能相依外圈，所以專案檔是不能隨便參照的
 
@@ -128,3 +111,5 @@ ABP.IO 實際將.Net Solution 依照 DDD 拆成以下 Projects
 ---
 
 [ABP.IO WEB應用程式框架 新手教學 No.2 建立實體 Entity](ABP.IO-WEB應用程式框架-新手教學-No.13-建立實體-Entity.md)
+
+[ABP 官方文件與歷史範例](https://github.com/abpframework/abp/blob/4.4.0/docs/zh-Hans/Domain-Driven-Design-Implementation-Guide.md)

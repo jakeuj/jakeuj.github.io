@@ -329,6 +329,14 @@
       "date_basis": "依 2021-03-17 舊文首發日期與既有公開頁 canonical 登錄。",
       "updated": "2026-12-01",
       "update_summary": "移除刪除更新原則的舊建議，依微軟文件區分 HTTP 408、名稱解析與 Proxy 驗證，補上 WSUS 掃描來源及連線檢查。"
+    },
+    {
+      "topic": "ABP.IO-WEB應用程式框架-授權.md",
+      "url": "https://jakeuj.com/abp-io-web應用程式框架-授權.html",
+      "published": "2021-07-26",
+      "updated": "2026-12-01",
+      "date_basis": "依既有文章首次發表日期與主站對照表。",
+      "update_summary": "改用 BookStore 新增圖書的授權案例，從權限定義、角色與服務端檢查說明如何驗證授權。"
     }
   ],
   "featured": [
