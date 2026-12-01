@@ -19,6 +19,7 @@
         <toc-element topic="links.md">
             <toc-element topic="Side-Projects.md" />
             <toc-element topic="贊助.md" />
+            <toc-element topic="dotblogs-archive.md" />
             <toc-element href="https://www.dotblogs.com.tw/jakeuj/" toc-title="原筆記(點部落)" />
         </toc-element>
         <toc-element toc-title="AI">

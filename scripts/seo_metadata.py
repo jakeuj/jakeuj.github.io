@@ -160,6 +160,10 @@ def normalize_page(page, noindex_urls=frozenset()):
             r'("description":\s*)""', lambda m: f"{m.group(1)}{description_json}", page, count=1
         )
 
+    author_link = '<a rel="author" href="default.html#about-jakeuj">關於筆記整理者 Jakeuj</a>'
+    if "</article>" in page and author_link not in page and url != SITE_URL + "default.html":
+        page = page.replace("</article>", f"<p>{author_link}</p></article>", 1)
+
     noindex = unquote(url) in noindex_urls
     if noindex and NOINDEX_TAG not in page:
         page = page.replace("</head>", f"{NOINDEX_TAG}</head>", 1)

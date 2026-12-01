@@ -1,31 +1,18 @@
-# SQL
+# SQL Server 資料庫清理前的核對
 
-一次刪除多個 DB 並避免使用中無法刪除的問題
-
-## 刪除多個 DB
+清理開發用資料庫前，先在目前連線列出伺服器名稱、資料庫名稱與狀態，再和工作單上的清單逐一核對。舊筆記的批次命令會中斷使用中的連線並直接刪除資料庫，以下保留可先執行的唯讀查詢。
 
 ```sql
-DECLARE @DBName NVARCHAR(100)
-
-DECLARE db_cursor CURSOR FOR
-SELECT name
+SELECT @@SERVERNAME AS server_name, name, state_desc, user_access_desc
 FROM sys.databases
-WHERE name IN ('AbpSolution1', 'AbpSolution2', 'AbpSolution3')
-
-OPEN db_cursor
-FETCH NEXT FROM db_cursor INTO @DBName
-
-WHILE @@FETCH_STATUS = 0
-BEGIN
-    DECLARE @SQL NVARCHAR(MAX)
-    SET @SQL = 'ALTER DATABASE [' + @DBName + '] SET SINGLE_USER WITH ROLLBACK IMMEDIATE;'
-    SET @SQL = @SQL + 'DROP DATABASE [' + @DBName + '];'
-    
-    EXEC sp_executesql @SQL
-    
-    FETCH NEXT FROM db_cursor INTO @DBName
-END
-
-CLOSE db_cursor
-DEALLOCATE db_cursor
+WHERE database_id > 4
+  AND name IN (N'ExampleDevA', N'ExampleDevB')
+ORDER BY name;
 ```
+
+請將兩個範例名稱替換成自己的清單。少了一列時，先檢查連線的執行個體、資料庫名稱與帳號可見範圍。實際移除前應確認相依服務已轉移，並驗證備份可以還原。 [Microsoft Learn 的 sys.databases 欄位說明](https://learn.microsoft.com/sql/relational-databases/system-catalog-views/sys-databases-transact-sql)
+
+## 其他查詢筆記
+
+- [使用 CTE 組織查詢](CTE.md)
+- [檢查雜湊聯結的執行計畫](sql-server-option-hash-join.md)

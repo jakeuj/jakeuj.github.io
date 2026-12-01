@@ -192,7 +192,7 @@ $categories
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <p>© $year Jakeuj</p>
+    <p>© $year <a rel="author" href="default.html#about-jakeuj">Jakeuj</a></p>
     <ul>
       <li><a href="default.html">技術筆記</a></li>
       <li><a href="feed.xml">RSS</a></li>

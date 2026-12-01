@@ -1,6 +1,8 @@
 # LSPCI
 
-從lspci指令的輸出中抓取指定VGA控制器的製造商信息
+Linux 主機可能同時有內顯、獨顯或供運算使用的顯示控制器。先用 `lspci -nnk` 找裝置位址、vendor/device ID 及核心使用的驅動，再對照程式實際挑中的裝置。
+
+下面保留舊範例的篩選條件：它只找列為 VGA 且名稱沒有 Intel 的行。若主機顯示的是 3D controller，或想查的是內顯，應先調整篩選條件。廠牌名稱和輸出欄位會隨硬體與工具版本改變；本次未重跑原 Linux 主機。
 
 ```Python
 import subprocess
@@ -28,7 +30,9 @@ class VendorInfo:
 
     def get_vendor_info(self, vga_id, vendor_info_type):
         """
-        從lspci指令的輸出中抓取指定VGA控制器的製造商信息
+        Linux 主機可能同時有內顯、獨顯或供運算使用的顯示控制器。先用 `lspci -nnk` 找裝置位址、vendor/device ID 及核心使用的驅動，再對照程式實際挑中的裝置。
+
+下面保留舊範例的篩選條件：它只找列為 VGA 且名稱沒有 Intel 的行。若主機顯示的是 3D controller，或想查的是內顯，應先調整篩選條件。廠牌名稱和輸出欄位會隨硬體與工具版本改變；本次未重跑原 Linux 主機。
 
         Args:
             vga_id (str): VGA控制器的前綴值
