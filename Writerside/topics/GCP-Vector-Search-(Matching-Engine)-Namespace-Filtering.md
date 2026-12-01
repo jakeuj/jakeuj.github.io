@@ -1,104 +1,35 @@
-# GCP Vector Search
+# Google Cloud Vector Search 的命名空間篩選
 
 > 首次發表：2023-10-31
 
----
+搜尋向量最相近的文件之前，有時需要先限制這次查詢能看見哪些資料。例如文件入口同時收錄使用手冊、常見問題和發行說明，英文搜尋頁可以只回傳英文手冊或英文常見問題。
 
-向量搜尋時過濾命名空間的筆記
+## 為什麼標籤要分組
 
-## 簡介
+把文件種類放在 `kind`，語言放在 `language`。假設索引有以下三筆：
 
-藉由建立向量索引時指定命名空間
+| 文件 | kind | language |
+| --- | --- | --- |
+| A | handbook | zh |
+| B | release | en |
+| C | handbook | en |
 
-來達到向量搜尋時作為過濾條件使用
+查詢允許的種類是 handbook 或 faq，同時限定語言為 en。A 在語言這關被排除，B 的種類不符，所以只有 C 進入接下來的相似度比較。把語言與文件種類混放在同一個分類，便無法表達這個條件。
 
-### 範例
+## 在本機核對預期篩選結果
 
-#### 新增
+```python
+documents = [
+    ("A", {"handbook"}, {"zh"}),
+    ("B", {"release"}, {"en"}),
+    ("C", {"handbook"}, {"en"}),
+]
 
-[新增向量資料](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/language/use-cases/document-qa/utils/matching_engine.py#L138)時指定 restricts [{color: red, blue}, {shape: square}]
-
-```
-def add_texts(
-        self,
-        texts: Iterable[str],
-        metadatas: Optional[List[dict]] = None,
-        **kwargs: Any,
-    ) -> List[str]:
-        """Run more texts through the embeddings and add to the vectorstore.
-
-        Args:
-            texts: Iterable of strings to add to the vectorstore.
-            metadatas: Optional list of metadatas associated with the texts.
-            kwargs: vectorstore specific parameters.
-
-        Returns:
-            List of ids from adding the texts into the vectorstore.
-        """
-        logger.debug("Embedding documents.")
-        embeddings = self.embedding.embed_documents(list(texts))
-        insert_datapoints_payload = []
-        ids = []
-
-        # Streaming index update
-        for idx, (embedding, text, metadata) in enumerate(
-            zip(embeddings, texts, metadatas)
-        ):
-            id = uuid.uuid4()
-            ids.append(id)
-            self._upload_to_gcs(text, f"documents/{id}")
-            metadatas[idx]
-            insert_datapoints_payload.append(
-                aiplatform_v1.IndexDatapoint(
-                    datapoint_id=str(id),
-                    feature_vector=embedding,
-                    restricts=metadata if metadata else [],
+for name, kinds, languages in documents:
+    if kinds & {"handbook", "faq"} and languages & {"en"}:
+        print(name)
 ```
 
-P.S. 例如：`metadatas:[{color: red, blue}, {shape: square}]`
+在本機執行後只輸出 C。這個例子驗證的是允許條件的交集。實際上傳時，標籤要放進向量資料的限制欄位；查詢端也要送出相同名稱的命名空間。只在應用程式的文件物件上保存標籤，服務端的索引看不到這些資料。
 
-#### 搜尋
-
-[搜尋](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/language/use-cases/document-qa/utils/matching_engine.py#L188)時指定 restricts : [{"namespace": "class", "allow": ["cat", "pet"]},{"namespace": "category", "allow": ["feline"]}]
-
-```
-def get_matches(
-        self,
-        embeddings: List[str],
-        n_matches: int,
-        index_endpoint: MatchingEngineIndexEndpoint,
-    ) -> str:
-        """
-        get matches from matching engine given a vector query
-        Uses public endpoint
-
-        """
-        import requests
-        import json
-
-        request_data = {
-            "deployed_index_id": index_endpoint.deployed_indexes[0].id,
-            "return_full_datapoint": True,
-            "queries": [
-                {
-                    "datapoint": {
-                        "datapoint_id": f"{i}",
-                        "feature_vector": emb,
-                        "restricts": [{"namespace": "class", "allow": ["cat", "pet"]},{"namespace": "category", "allow": ["feline"]}]
-                        },
-                    "neighbor_count": n_matches,
-                }
-                for i, emb in enumerate(embeddings)
-            ],
-        }
-```
-
-P.S. 實際上這邊應該將 restricts 改由 function Parameter 帶入 (例如：metadatas: Optional[List[dict]] = None,)
-
-### 參照
-
-[过滤矢量匹配  |  Vertex AI  |  Google Cloud](https://cloud.google.com/vertex-ai/docs/matching-engine/filtering?hl=zh-cn)
-
-[Google Cloud Ai Platform V1 Client - Class IndexDatapoint (0.26.1)](https://cloud.google.com/php/docs/reference/cloud-ai-platform/latest/V1.IndexDatapoint)
-
-[generative-ai/language/use-cases/document-qa/utils/matching\_engine.py at main · GoogleCloudPlatform/generative-ai · GitHub](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/language/use-cases/document-qa/utils/matching_engine.py#L138)
+舊筆記沿用 Google 文件的顏色、形狀範例，以及當時的 Python 示範專案。本次改用上述小型資料集，沒有建立雲端索引。排除條件、數值限制與服務端資料格式另見 [Google 的篩選說明](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/filtering)與[輸入格式](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/format-structure)。

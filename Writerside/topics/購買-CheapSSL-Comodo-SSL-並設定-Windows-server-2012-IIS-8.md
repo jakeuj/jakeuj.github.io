@@ -4,52 +4,17 @@
 
 ---
 
-買便宜的憑證
-
-產生憑證申請
-
-完成後綁回站台
-
-之類的筆記下
+維護 IIS 舊站時，我會先列出使用者真正連線的主機名稱，再核對申請的憑證和 IIS 站台繫結。付費方式、驗證郵件與操作畫面是 2020 年的紀錄。本次依文件核對，未在 Windows Server 2012 重作申請。
 
 ## SSL 驗證級別 {id="ssl-validation-levels"}
 
-1. 域名型 DV (Domain validated)：只需要驗證網址所有權
-2. 企業型 OV (Organization validated)：驗證網址所有權 及 公司登記資料
-3. 增強型 EV (Extended validation)：驗證網址所有權 及 公司登記資料，網址列會呈現綠色，並且包含公司名稱
+購證時可以分開看兩件事：簽發機構驗證了誰，以及憑證涵蓋哪些名稱。DV 著重網域控制權，OV 和 EV 另有組織身分的查核。Chrome 自第 77 版便將 EV 資訊移到頁面資訊中；驗收時要看實際收到的憑證，網址列顏色無法作為通用判準。 [Chromium 的 EV 介面變更紀錄](https://chromium.googlesource.com/chromium/src/+/HEAD/docs/security/ev-to-page-info.md)
 
 ## SSL 憑證種類 {id="ssl-certificate-types"}
 
-1. 單一憑證 (SSL Certificate)：參考價格 = $7.99/年
-   domain.com 和 www.domain.com 可以使用，域名必須完全符合
+假設服務同時使用 `example.org`、`www.example.org` 和 `api.dev.example.org`，申請前應逐一列入需求。比對簽發結果時看 Subject Alternative Name。一個 `*.example.org` 通常能涵蓋同一層的 `www.example.org`，根網域及多一層的 `api.dev.example.org` 則需要另外涵蓋。原文購證參考來自 [Cootag 的舊文](https://cootag.com/Topic/51621-Buy-Cheap-SSL.html)。
 
-   範例: domain.com, a.domain.com, b.domain.com => 需要買三個單一憑證
-
-   參考：[商店頁面](https://cheapsslsecurity.com/comodo/positivessl.html) 價格 = 參考價格 = $7.99/年
-2. 萬用憑證、通配符憑證 (Wildcard SSL Certificate)：參考價格 = $67/年
-   \*.domain.com 表示只要網址後面為 domain.com 前面皆可，但注意有分 多層 或 單層。
-
-   範例(同主網域、不同子網域): domain.com, a.domain.com, b.domain.com => 只需要一個萬用憑證
-   範例(同主網域、多層不同子網域): a.s1.domain.com, a.s2.domain.com => 如果買單層就要買兩份，多層可以用同一份萬用憑證
-   範例(不同主網域): domain1.com, domain2.com => 要買兩份萬用憑證
-
-   參考：[商店頁面](https://cheapsslsecurity.com/comodo/positivessl-wildcard.html) 價格 = 參考價格 = $67/年
-3. SAN憑證、多網域憑證 (Multi-Domain SSL Certificate)：
-   domain.tw、domain.cn 、domain.jp ... 這種就要使用 SAN 憑證。
-   買的時候會內含至少2個SAN，可以添購更多SAN，看實際要使用多少個不同domain而定。
-
-   範例(兩個不同主網域): domain1.com, domain2.com => 可以買一份多網域憑證，內含2個SAN
-   範例(三個不同主網域): domain1.com, domain2.com, domain3.com => 可以買一份多網域憑證，但要添購1份SAN，共三個SAN
-   範例(同主網域、不同子網域): domain.com, a.domain.com, b.domain.com => 同上，需要三個SAN
-
-   參考：[商店頁面](https://cheapsslsecurity.com/comodo/positive-multi-domainssl.html) 價格 = 基本2SAN $22.99/年，額外加購每SAN $8.9/年
-4. SAN萬用憑證 (Multi-Domain Wildcard SSL Certificate)：參考價格 = 基本2SAN $189/年，額外加購每SAN $88/年
-   以上兩個 (2.萬用憑證 & 3.多網域憑證) 綜合體。
-
-   範例(同主網域、不同子網域): domain.com, a.domain.com, b.domain.com => 占用一個SAN
-   範例(不同主網域、不同子網域): a.domain1.com, b.domain1.com, a.domain2.com, b.domain2.com => 占用兩個SAN
-
-   參考：[商店頁面](https://cheapsslsecurity.com/comodo/positivemultidomain-wildcardssl.html) 價格 = 基本2SAN $189/年，額外加購每SAN $88/年
+完成 IIS 繫結後，從另一台用戶端依實際主機名稱開啟站台，核對憑證名稱、有效期與簽發鏈。多個站台共用連接埠時，還要確認用戶端取得了預期站台的那張憑證。 [Microsoft 的 IIS HTTPS 繫結說明](https://learn.microsoft.com/en-us/iis/manage/configuring-security/how-to-set-up-ssl-on-iis)
 
 ## SSL 設定範例 - Windows Server 2012 IIS 8 {id="ssl-setup-example"}
 

@@ -4,11 +4,7 @@
 
 ---
 
-訪問控制RAM（Resource Access Management）
-
-是阿里雲提供的一項管理用戶身份與資源訪問權限的服務。
-
-![是阿里雲提供的一項管理用戶身份與資源訪問權限的服務。](dotblogs-3e7e6c8c-1620290814.jpg)
+當兩位同事需要操作同一個雲端專案時，可以為每個人準備可識別的登入身分，再把工作需要的權限加到群組。人員異動時只要調整群組成員，也比較容易從稽核紀錄找出是誰執行操作。原筆記記錄 2021 年的控制台，這次依官方文件核對權限模型，舊介面未重測。 [阿里雲 RAM 官方介紹](https://help.aliyun.com/zh/ram/)
 
 0.前言
 
@@ -34,7 +30,7 @@
 
 (當然如果你只建立一個自己用的帳號可以直接打好密碼不要重置)
 
-MFA 部分是使用 OTOP (Time-based One-Time Password)
+MFA 部分是使用 TOTP (Time-based One-Time Password)
 
 可以透過 [Authy](https://authy.com) 或 [Google Authenticator](https://en.wikipedia.org/wiki/Google_Authenticator) 動態產生六位數驗證碼
 
@@ -48,9 +44,9 @@ MFA 部分是使用 OTOP (Time-based One-Time Password)
 
 阿里雲建議不要直接使用主帳號來操作阿里雲
 
-所以可以先建立一個 Admin 用戶組 準備取代主帳號
+歷史操作示範建立管理群組。日常工作應依實際任務分配權限，系統管理用途另設群組。
 
-![所以可以先建立一個 Admin 用戶組 準備取代主帳號](dotblogs-3e7e6c8c-1620287369.jpg)
+![歷史操作示範建立管理群組。日常工作應依實際任務分配權限，系統管理用途另設群組。](dotblogs-3e7e6c8c-1620287369.jpg)
 
 3.設定權限
 
