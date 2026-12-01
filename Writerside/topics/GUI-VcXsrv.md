@@ -1,71 +1,19 @@
-# GUI-VcXsrv
+# WSL 2 的 Linux 視窗怎麼顯示？從 WSLg 查到 VcXsrv
 
-這是一個 Windows 上的 X Server，可以讓 Windows 上運行的程式顯示 Linux 的 GUI 界面。
+<web-summary>在 Windows 先辨認 WSL 版本，再從 DISPLAY、Wayland 與一個小視窗查出 Linux GUI 卡在哪一層。</web-summary>
 
-## 安裝 VcXsrv
+更新日期：2026-12-01
 
-首先，於 Windows 下載 VcXsrv 安裝程式：
+這份筆記最早用 Windows 上的 VcXsrv 顯示 Linux 視窗。Windows 11 或 Windows 10 組建 19044 以上搭配 WSL 2 時，可以先用內建的 WSLg，省去另外設定 X Server 的步驟。以下按微軟文件整理，本次未在 Windows 重跑。
 
-[VcXsrv](https://sourceforge.net/projects/vcxsrv/)
+## 先讓一個視窗出來
 
-到這邊可以從 windows 右下角的通知區域找到 VcXsrv 的圖示，點擊 Application 裡面有計算機跟時鐘可以開出來。
+1. 在 Windows 的 PowerShell 執行 `wsl --version` 與 `wsl -l -v`。前者列安裝元件，後者顯示每個發行版使用 WSL 1 或 2。舊版 WSL 若未提供第一個參數，可依文件更新 WSL。
+2. 從清單開啟要測的 WSL 2 發行版，在 Linux shell 執行 `printenv DISPLAY WAYLAND_DISPLAY`。若以前在 shell 啟動檔手動設定過 `DISPLAY`，先檢查那一行是否蓋掉 WSLg 傳入的值。
+3. 在 Ubuntu 可用 `sudo apt install x11-apps` 安裝測試程式，再執行 `xclock`。時鐘能開，表示這個工作階段可顯示 X11 視窗。只有個別程式出錯時，再查該程式選用的圖形後端。
 
-如果要讓 WSL 2 使用 VcXsrv：
+## 既有環境使用 VcXsrv
 
-- 運行 VcXsrv 時，選擇 `Disable access control`。
-- Windows 防火牆需要允許 VcXsrv (XLaunch.exe, VcXsrv.exe) 通過，或者直接關閉防火牆。
+VcXsrv 跑在 Windows，Linux 應用則連到 `DISPLAY` 指定的位置。看到 `Authorization required` 時，先核對顯示器編號及 X Server 的授權設定。舊筆記中的 NAT 主機位址只適用於相同網路模式。長期把位址寫入 `.bashrc`，切回 WSLg 時也會一起套用。
 
-否則 WSL 2 會連不到 VcXsrv 或出現以下錯誤：
-
-`Authorization required, but no authorization protocol specified`
-
-## 設定 WSL
-
-在 WSL 中，設定 `DISPLAY` 環境變數，
-
-```bash
-# 設置 DISPLAY 環境變量
-export DISPLAY=$(ip route show | grep -i default | awk '{ print $3 }'):0
-```
-
-或設定到 .bashrc：
-
-```bash
-echo "export DISPLAY=$(ip route show | grep -i default | awk '{ print $3 }'):0" >> ~/.bashrc
-source ~/.bashrc
-```
-
-REF:
-[從 Linux (主機 IP) 存取 Windows 網路應用程式](https://learn.microsoft.com/zh-tw/windows/wsl/networking#accessing-windows-networking-apps-from-linux-host-ip)
-
-## 運行 GUI 程式
-
-在 WSL 中運行 GUI 程式，例如 `xclock`：
-
-```bash
-sudo apt install x11-apps
-xclock
-```
-
-這樣，你就可以在 Windows 上運行 Linux 的 GUI 程式了。
-
-## 遠端桌面
-
-如果需要遠端桌面，可以安裝 xfce4：
-
-```bash
-sudo apt-get install xfce4-terminal
-sudo apt-get install xfce4
-```
-
-然後運行：
-
-```bash
-sudo startxfce4
-```
-
-![xfce4.png](xfce4.png){style="block"}
-
-這樣就可以在 Windows 11 上運行 Linux 的桌面了。
-
-![image_11.png](image_11.png){style="block"}
+想登入另一台 Ubuntu 的完整桌面，可接著看 [xrdp 筆記](Remote-Desktop.md)。[Microsoft 的 WSL GUI 文件](https://learn.microsoft.com/en-us/windows/wsl/tutorials/gui-apps)列有 Windows 與圖形驅動的先決條件。

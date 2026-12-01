@@ -1,70 +1,35 @@
-# Directory.Packages.props
+# Directory.Packages.props 實際管到哪些專案？
 
-`Directory.Packages.props` 是 .NET 的一個功能檔案，主要用於集中管理專案中共用的 NuGet 套件版本。
+<web-summary>用 MSBuild 查出子專案採用的集中套件版本，並驗證巢狀設定檔如何改變套件來源。</web-summary>
 
-從 .NET 6 開始，這種集中管理的方式被稱為 **Central Package Management (CPM)**，目的是減少各個專案檔案重複定義套件版本的麻煩，讓版本管理更容易一致化。
+更新日期：2026-12-01
 
-## 說明
+同一套件出現在數個專案時，更新版本要先知道哪個檔案負責指定版本。NuGet 的 Central Package Management 適用於使用 `PackageReference` 的專案。以下在 macOS 與 .NET SDK 10.0.401 用兩層目錄驗證了設定導入行為。
 
-- `Directory.Packages.props` 中央包管理檔內主要定義 **PackageVersion** 來指定版本資訊
+## 版本與參考分開寫
 
-- `.csproj` 專案檔內則是定義 **PackageReference** 來引用套件
-
-※ 如果在 `Directory.Packages.props` 寫了 PackageReference 會造成全專案都會引用此包進而造成錯誤
-
-### 基本功能
-
-1. **集中管理 NuGet 套件版本：**
-   在 `Directory.Packages.props` 中定義套件的版本，所有子專案都可以直接引用而不需要再指定版本。
-
-2. **子專案中簡化引用：**
-   子專案只需使用 `<PackageReference Include="PackageName" />` 即可，不需要指定版本。
-
-3. **版本控制一致性：**
-   所有專案使用的套件版本由一個檔案管理，避免版本衝突。
-
----
-
-### `Directory.Packages.props` 文件的結構範例
+在專案的上層建立 `Directory.Packages.props`。以下套件名稱與版本只用來檢查 MSBuild 評估結果。
 
 ```xml
 <Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
   <ItemGroup>
-    <!-- 定義共用的套件版本 -->
-    <PackageVersion Include="Newtonsoft.Json" Version="13.0.1" />
-    <PackageVersion Include="Serilog" Version="2.12.0" />
-    <PackageVersion Include="Dapper" Version="2.0.123" />
+    <PackageVersion Include="Demo.Library" Version="1.2.3" />
   </ItemGroup>
 </Project>
 ```
 
-### 子專案的引用方式
+需要該套件的子專案在自己的 `ItemGroup` 裡加入 `<PackageReference Include="Demo.Library" />`。只在上層列出版本，不會讓每個專案都參考該套件。
 
-```xml
-<Project Sdk="Microsoft.NET.Sdk">
-  <ItemGroup>
-    <!-- 引用套件但不需要指定版本 -->
-    <PackageReference Include="Newtonsoft.Json" />
-    <PackageReference Include="Serilog" />
-  </ItemGroup>
-</Project>
+## 從子專案檢查
+
+```shell
+dotnet msbuild src/Example.csproj -getProperty:ManagePackageVersionsCentrally
+dotnet msbuild src/Example.csproj -getItem:PackageVersion
 ```
 
----
+第一次執行分別得到 `true` 和包含 `Demo.Library` 的項目。在 `src` 新增只有空 `Project` 元素的同名設定檔後，屬性變成空白，項目也消失。這個實驗只讀取專案評估結果，沒有安裝範例套件。
 
-### 如何啟用 Central Package Management
-
-1. 在解決方案的根目錄新增 `Directory.Packages.props` 文件。
-2. 在子專案中，刪除原有的版本號，改為使用集中管理。
-
-### 注意事項
-
-1. **支援範圍：**
-   Central Package Management 支援的是以 .NET SDK 為基礎的專案格式（即 `*.csproj` 使用 `<Project Sdk="Microsoft.NET.Sdk">` 的專案）。
-
-2. **優先級：**
-   如果某個專案需要覆寫集中管理的版本，可以在該專案檔案中直接指定版本號，此時會以專案檔案的版本為主。
-
----
-
-透過使用 `Directory.Packages.props`，可以顯著提高專案的可維護性和版本控制的效率，是 .NET 開發中很實用的工具之一。
+如果子目錄需要繼承上層清單，須在子設定檔明確匯入父檔。遇到某一組專案突然找不到版本時，從出錯的 `.csproj` 逐層向上找最近的同名檔，比從方案檔的位置推測更準確。[NuGet 集中套件管理文件](https://learn.microsoft.com/en-us/nuget/consume-packages/central-package-management)
