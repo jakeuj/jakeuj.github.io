@@ -1,81 +1,39 @@
-# C# CsvHelper 讀取技巧
+# CsvHelper 略過檔頭說明，找到真正的 CSV 標頭
+
+<web-summary>以 CsvHelper 33.1 實測辨認欄名、處理引號內逗號，並逐筆讀取資料。</web-summary>
 
 > 首次發表：2022-03-11
 
----
+舊紀錄檔開頭有幾行人看的說明，真正的 CSV 在後面。若用 RawRecord.Contains 找欄名，說明文字裡只要提到同一串欄名就會誤判。我改為檢查剖析後的欄位數量與欄名，再告知 CsvHelper 目前這筆才是標頭。
 
-筆記一下檔案有髒東西的時候如何讀取特定範圍Csv
+```csharp
+using System.Globalization;
+using CsvHelper;
 
-結論
-
-```
-// 定義如何找出正確 Header，這邊使用開頭兩個逗號分隔的欄位來查找
-const string headerPrefix = "date,time,";
-using (var reader = new StreamReader(@"D:\Test.log"))
-using (var csv = new CsvReader(reader, CultureInfo.InvariantCulture))
+using var reader = File.OpenText(path);
+using var csv = new CsvReader(reader, CultureInfo.InvariantCulture);
+var foundHeader = false;
+while (csv.Read())
 {
-    csv.Context.RegisterClassMap<TestMapProfile>();
-    // 用來判斷是不是要找 Header
-    var isHeader = true;
-    while (csv.Read())
+    if (csv.Parser.Count == 2 && csv.GetField(0) == "Id" && csv.GetField(1) == "Name")
     {
-        if (isHeader)
-        {
-            // 使用特定文字內容來判斷這行是不是正確 Header
-            if(csv.Parser.RawRecord.Contains(headerPrefix))
-            {
-                csv.ReadHeader();
-                // Header 只會出現一次，後面正常應該緊接著資料
-                isHeader = false;
-            }
-            continue;
-        }
-        // 至此已找到正確 Csv 開頭 (Header)，所以可以開始正常讀取資料
-        Logger.LogInformation("{@input}", csv.GetRecord<TestRecord>());
+        csv.ReadHeader();
+        foundHeader = true;
+        break;
     }
+}
+if (!foundHeader) throw new InvalidDataException("缺少 Id,Name 標頭");
+
+while (csv.Read())
+{
+    var id = csv.GetField<int>("Id");
+    var name = csv.GetField("Name");
+    Console.WriteLine($"{id}={name}");
 }
 ```
 
-Test.log
+以 .NET 10、CsvHelper 33.1.0 測試，前置說明含 `欄名提示：Id,Name` 時會繼續搜尋；遇到真正的 `Id,Name` 才採用。資料列 `1,"筆,記"` 讀到的名稱保留逗號。整個流程逐筆消耗 reader，適合不必一次把所有資料留在記憶體的工作。
 
-```
+這個寫法假設前置說明也能按 CSV 規則讀成紀錄。若供應商給的是任意純文字、可能含未閉合引號，先按其檔案格式定義處理前置區段，再讓 CsvHelper 接手。若需映射為物件，可在讀資料前用 `csv.Context.RegisterClassMap` 設定映射。
 
-/// <summary>
-/// 測試紀錄 By Jakeuj
-/// </summary>
-
-date,time,data
-3/11,18:00,OK
-3/12,8:00,Fail
-```
-
-參照
-
-[Reading Multiple Data Sets | CsvHelper (joshclose.github.io)](https://joshclose.github.io/CsvHelper/examples/reading/reading-multiple-data-sets/)
-
-[【C#】CsvHelper 使用手冊 | IT人 (iter01.com)](https://iter01.com/506823.html)
-
-※ 非官方的使用手冊內文中關於自訂映射有錯誤，應為：`csv.Context.RegisterClassMap`
-
-## 同場加映
-
-如果來源 CSV 有空格會報錯
-
-`CsvHelper.BadDataException: You can ignore bad data by setting BadDataFound to null.`
-
-```
-Id,Name,Type
-1, "Jake",User
-```
-
-需要加上設定
-
-```
-var config = new CsvConfiguration(CultureInfo.InvariantCulture)
-
-{
-    TrimOptions = TrimOptions.Trim
-};
-```
-
-[c# - CsvHelper - How to config the setting about quote? - Stack Overflow](https://stackoverflow.com/questions/71481331/csvhelper-how-to-config-the-setting-about-quote)
+[CsvHelper 官方範例](https://joshclose.github.io/CsvHelper/examples/reading/reading-by-hand/)

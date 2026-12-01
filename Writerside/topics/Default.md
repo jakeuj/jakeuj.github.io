@@ -81,21 +81,21 @@ Jakeuj 筆記本整理 .NET、ABP、Azure、GCP、Docker、AI 工具、macOS 與
 
   改用 BookStore 新增圖書的授權案例，從權限定義、角色與服務端檢查說明如何驗證授權。
 
-- [Windows Update 0x8024401C：從更新來源查逾時原因](Windows-Update-Error-Code-0x8024401c.md) — 2026-12-01
+- [CsvHelper 略過檔頭說明，找到真正的 CSV 標頭](https://jakeuj.com/c-使用-csvhelper-讀取csv並略過前n行非csv內容.html) — 2026-12-01
 
-  移除刪除更新原則的舊建議，依微軟文件區分 HTTP 408、名稱解析與 Proxy 驗證，補上 WSUS 掃描來源及連線檢查。
+  以 CsvHelper 33.1 實測辨認欄名、處理引號內逗號，並逐筆讀取資料。
 
-- [ASP.NET Core 的 HSTS 與 HTTPS 重新導向](HSTS-And-HTTPS-Redirection-In-ASP-NET-Core.md) — 2026-11-26
+- [IIS Hosting Bundle 安裝後仍無法啟動 ASP.NET Core 怎麼查](DotNetCore-IIS-Hosting-Bundle.md) — 2026-12-01
 
-  更正 HSTS 回應標頭與瀏覽器行為，補上 .NET 10 的 Program.cs、反向代理轉址迴圈排查及 curl 驗證。
+  從 ANCM、應用程式的目標框架及託管模式區分 IIS 500.19、500.30 與 502.5。
 
-- [Git 的 .gitignore 與 .git/info/exclude 怎麼選](https://jakeuj.com/git-gitignore-和-gitinfoexclude-的區別.html) — 2026-11-26
+- [IIS 的 FTPS：從 534、530 到登入後無法列目錄](IIS-10-架設-FTP-Over-SSL.md) — 2026-12-01
 
-  改寫 Git 忽略規則與索引的區別，實測規則優先順序、linked worktree 共用 exclude、取消旗標與 sparse-checkout。
+  區分 FTPS 的 TLS 協商、身分驗證與被動資料連線，逐層排查 IIS 站台。
 
-- [.NET HttpClient 的連線重用、DNS 更新與重試](小心.NET-HttpClient.md) — 2026-11-26
+- [Rider 字型改在哪裡：編輯器、介面與配色方案](JetBrains-Rider-更改字型.md) — 2026-12-01
 
-  依 .NET 10 改寫 HttpClient 生命週期和 DNS 更新，實測 TCP 連線重用、GET 重試與停用 POST 重試。
+  分辨 Rider 的編輯器與介面字型，並用同一段中英文測試字重、備援字體及行距。
 
 <!-- publications:end -->
 

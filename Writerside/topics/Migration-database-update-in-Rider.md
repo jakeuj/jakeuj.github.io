@@ -1,45 +1,21 @@
-# Migration database update in Rider
+# 在 Rider 建立 EF Core migration 並更新資料庫
+
+<web-summary>用 SQLite 實測 dotnet ef 的新增、產生 SQL 與更新流程，對照 Rider 的目標專案及啟動專案。</web-summary>
 
 > 首次發表：2018-12-25
 
----
+Rider 裡找不到 migration 寫去哪裡時，先分清楚兩個專案。`--project` 是要新增遷移檔的目標；`--startup-project` 是設計階段啟動、用來取得設定與 DbContext 的專案。兩者可以相同。多個 DbContext 共存時，再用 `--context` 限定本次操作。
 
-Migration database update in Rider
-
-dotnet 3.0 把 ef 移除了
-
-所以要先另外安裝ef才能下指令
-
+```bash
+dotnet ef dbcontext list
+dotnet ef migrations add Initial --context NotesDb
+dotnet ef migrations script --context NotesDb
+dotnet ef database update --context NotesDb
+dotnet ef migrations list --context NotesDb
 ```
 
-dotnet tool install --global dotnet-ef --version 3.0.0
-```
+在 macOS、.NET 10 與臨時的本機 SQLite 資料庫實測：Initial 產生遷移，SQL 有建立資料表，database update 套用成功，migrations list 可看到 Initial。正式環境先核對連線目的地並審閱 SQL；更新資料庫會更動 schema。
 
-`dotnet ef migrations add Init -s ..\MyProject.DbMigrator\`
+Rider 的 Entity Framework Core 操作提供對應的 migration 和 Update Database 視窗。若 CLI 能執行而視窗失敗，對照它選的啟動專案、目標專案、DbContext 及工具版本。若兩者都找不到 Context，先試 `dotnet ef dbcontext list`；啟動專案應能在設計階段建立 Context。本次測的是 CLI 路徑。
 
-For Abp.io https://github.com/abpframework/abp/issues/1920#issuecomment-543551659
-
----
-
-朋友推薦 jetbrains 的 C# IDE Rider 2018 給我
-
-剛好裝的VS 2019開不了我想開的專案
-
-就裝來試試，然後就卡關了，migration不知道怎下才能建db
-
-查了一下，結論是先到terminal然後切到有放migration檔案的專案目錄
-
-然後下 dotnet ef migrations add "Name"
-
-dotnet ef database update 就可以了
-
-![dotnet ef database update 就可以了](dotblogs-1d12e461-1545725088_10347.jpg)
-
-參照：[Running Entity Framework (Core) commands in Rider](https://blog.jetbrains.com/dotnet/2017/08/09/running-entity-framework-core-commands-rider/)
-
-- 如果冒出要你安裝  [Microsoft.EntityFrameworkCore.Design]
-  就去nuget搜尋然後在DbContext專案補上該套件
-- 如果抓不到appsetting.json就加上參數 --startup-project  (-s)
-  啟始專案的專案資料夾的相對路徑。 預設值為目前的資料夾。
-
-參照：<https://docs.microsoft.com/zh-tw/ef/core/miscellaneous/cli/dotnet#common-options>
+[Rider 的 Update Database](https://www.jetbrains.com/help/rider/EF_Core_update_database.html) · [EF Core CLI 參數](https://learn.microsoft.com/en-us/ef/core/cli/dotnet)

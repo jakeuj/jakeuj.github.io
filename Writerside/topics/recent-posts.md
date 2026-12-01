@@ -202,25 +202,61 @@
 
   用 .gitignore 共用規則、用 .git/info/exclude 保留本機規則，並以 git check-ignore 和 git ls-files 找出檔案仍被追蹤的原因。
 
+- [Git stash 與 Rider Shelf：怎麼保存未提交修改](https://jakeuj.com/git-stash-和-shelve-的區別.html) — 2023-12-25
+
+  實測 stash 的未追蹤檔、指定路徑與 apply，說明 Rider Shelf 的補丁適用場合。
+
+- [Ubuntu 用 systemd 啟動 Python 虛擬環境中的服務](如何在-ubuntu-設定開機自動執行-python-服務.md) — 2023-10-04
+
+  將 venv、工作目錄與執行帳號寫進 systemd unit，並用 journalctl 區分路徑、權限與程式錯誤。
+
 - [MiniExcel 用樣板產生 Excel：1.x 與 2.0 寫法、串流回傳與常見錯誤](https://jakeuj.com/c-net-excel-miniexcel.html) — 2023-06-13
 
   MiniExcel 用 Excel 樣板產生檔案：1.x 的 SaveAsByTemplate、2.0 的 FillTemplate、API 直接回傳串流、合計公式，以及升級 2.0 的編譯錯誤與 ValueTuple 例外的實測結果。
 
+- [PowerShell 自簽憑證：區分 Azure P2S 的根憑證與用戶端憑證](PowerShell-Self-Signed-Certificate.md) — 2023-06-09
+
+  說明 P2S 上傳的 CER、用戶端安裝的 PFX，以及簽發關係、私鑰和信任範圍的核對方式。
+
+- [Windows 11 檔案總管變慢：先找出是哪個資料夾](Windows-檔案總管緩慢甚至沒有回應.md) — 2023-04-11
+
+  分別檢查首頁、下載資料夾與網路位置，保留能判斷問題來源的比較結果。
+
 ## 2022 {#year-2022-1}
+
+- [Windows 11 透過 SFTP 連到自己的 WSL](SFTP-to-WSL-on-Windows-11.md) — 2022-06-01
+
+  先驗證 WSL 裡的 SSH 服務，再分辨 localhost、WSL2 NAT 與鏡像網路的連線範圍。
 
 - [SQL Server 服務無法啟動 Error 1069：帳號密碼與 LocalDB 的判斷](MSSQL-Local-Db-服務無法啟動-Error-1069.md) — 2022-03-14
 
   Error 1069 是 Windows 服務無法用設定的帳號登入。依服務帳號判斷密碼要留空或更新，用事件 7038、7041 找原因；LocalDB 不是 Windows 服務，改用 sqllocaldb 排查。
 
+- [CsvHelper 略過檔頭說明，找到真正的 CSV 標頭](https://jakeuj.com/c-使用-csvhelper-讀取csv並略過前n行非csv內容.html) — 2022-03-11
+
+  以 CsvHelper 33.1 實測辨認欄名、處理引號內逗號，並逐筆讀取資料。
+
 ## 2021 {#year-2021-1}
+
+- [LINQ 多欄位 Join：複合鍵與 Left Join](LINQ-Join-with-Multiple-Conditions-in-On-Clause.md) — 2021-09-01
+
+  用跨店重複編號的資料，實測 LINQ 查詢語法、方法語法，以及 .NET 10 的 LeftJoin。
 
 - [ABP.IO WEB應用程式框架 授權](ABP.IO-WEB應用程式框架-授權.md) — 2021-07-26
 
   用書店的新增圖書功能連起 ABP 的權限定義、角色授權和應用服務檢查，再用兩種身分驗證 API。
 
+- [IIS Hosting Bundle 安裝後仍無法啟動 ASP.NET Core 怎麼查](DotNetCore-IIS-Hosting-Bundle.md) — 2021-05-10
+
+  從 ANCM、應用程式的目標框架及託管模式區分 IIS 500.19、500.30 與 502.5。
+
 - [Windows Update 0x8024401C：從更新來源查逾時原因](Windows-Update-Error-Code-0x8024401c.md) — 2021-03-17
 
   Windows Update 回報 0x8024401C 時，先辨認裝置向 WSUS 或 Microsoft 掃描更新，再分別檢查 DNS、連接埠、Proxy 和更新記錄。
+
+- [Windows Terminal 的透明背景與 PowerShell 提示字元](開始使用透明背景-Powerline-in-Windows-Terminal-吧.md) — 2021-02-01
+
+  分開設定 Terminal 的透明度、Nerd Font 與 Oh My Posh，逐層排查方框字和提示字元。
 
 ## 2019 {#year-2019-1}
 
@@ -228,6 +264,24 @@
 
   分清楚 ASP.NET Core 的 UseHttpsRedirection 和 UseHsts，並用 curl 驗證轉址、HSTS 標頭與反向代理設定。
 
+- [IIS 的 FTPS：從 534、530 到登入後無法列目錄](IIS-10-架設-FTP-Over-SSL.md) — 2019-06-27
+
+  區分 FTPS 的 TLS 協商、身分驗證與被動資料連線，逐層排查 IIS 站台。
+
+- [Rider 字型改在哪裡：編輯器、介面與配色方案](JetBrains-Rider-更改字型.md) — 2019-06-14
+
+  分辨 Rider 的編輯器與介面字型，並用同一段中英文測試字重、備援字體及行距。
+
+- [思源字體怎麼選：繁體中文字形、等寬字與網頁備援](https://jakeuj.com/字型介紹-noto-思源字體-sans-serif-無襯線-serif-襯線體-mono-等寬.html) — 2019-04-10
+
+  用一行中英混排區分 Sans、Serif、Mono 與 TC 字形，並說明桌面 TTC 與網頁 WOFF2 的選擇。
+
 - [.NET HttpClient 的連線重用、DNS 更新與重試](小心.NET-HttpClient.md) — 2019-01-25
 
   在 .NET 10 用 IHttpClientFactory 或 PooledConnectionLifetime 管理 HttpClient，驗證 TCP 連線重用，並避免重試時重複送出寫入請求。
+
+## 2018 {#year-2018-1}
+
+- [在 Rider 建立 EF Core migration 並更新資料庫](Migration-database-update-in-Rider.md) — 2018-12-25
+
+  用 SQLite 實測 dotnet ef 的新增、產生 SQL 與更新流程，對照 Rider 的目標專案及啟動專案。

@@ -1,67 +1,17 @@
-# IIS 10 架設 FTP Over SSL
+# IIS 的 FTPS：從 534、530 到登入後無法列目錄
+
+<web-summary>區分 FTPS 的 TLS 協商、身分驗證與被動資料連線，逐層排查 IIS 站台。</web-summary>
 
 > 首次發表：2019-06-27
 
----
+原筆記記了兩個不同階段的錯誤：534 出現在 TLS 設定，530 出現在登入。排查 IIS FTP 站台時，要先確認用戶端選的協定。明確式 FTPS 通常從控制連線的 TCP 21 開始，再協商 TLS。SFTP 使用 SSH，兩者的伺服器、埠及驗證流程不同。
 
-IIS 10 架設 FTP Over SSL
+| 現象 | 到哪裡查 |
+| --- | --- |
+| 還沒登入就遇到 534 或 TLS 失敗 | 核對用戶端的明確式 TLS、站台繫結、FTP SSL Settings 的憑證與控制通道原則。憑證名稱應符合連線主機，憑證鏈應受用戶端信任。 |
+| 完成 TLS 後回 530 | 核對 FTP 驗證方式、授權規則、站台對應及目錄權限。舊頁的登入名稱格式與站台設定有關，請依該站台實際配置使用。 |
+| 能登入但列目錄或傳檔逾時 | 查被動模式資料連線。IIS 的 FTP Firewall Support、主機防火牆及 NAT 需使用一致的被動埠範圍；對外公布的位址也要能從用戶端抵達。 |
 
-首先照以下文章進行設定...
+測試時先登入，再列目錄，最後才傳一個小檔，記下第一個失敗的階段。若要求整段傳輸加密，控制與資料通道都要檢查。以上依 IIS 文件整理，本次未在 Windows Server 2022 或 2025 實測。
 
-參照：[IIS 7 架設 FTP Server](http://my-fish-it.blogspot.com/2012/09/ss-iis-7-ftp-server.html)
-
-這篇主要針對過程中額外的錯誤碼進行說明
-
-Error code 534
-
-IIS根結點的FTP SSL Setting 要先設定好證書
-
-![IIS根結點的FTP SSL Setting 要先設定好證書](dotblogs-6a859fa1-1561625750_91979.png)
-
-參照：[534 Local policy on server does not allow TLS secure connections](https://forums.iis.net/p/1147315/1860794.aspx#1860794)
-
-Error code 530
-
-用戶端的帳號前面要加上 "domain|"
-
-比如域名 google.com 帳號 test
-
-則輸入 google.com|test
-
-![則輸入 google.com|test](dotblogs-6a859fa1-1561625617_91844.png)
-
-P.S. 預設加密：允許的話就使用外顯式 TLS 就可以了其實
-
-參照：[530 Valid Hostname is expected](https://poychang.github.io/ftp-530-valid-hostname-is-expected/)
-
-Error code 550
-
-FTP授權規則內確認權限 讀取/寫入 有打勾
-
-另外在指向的資料夾右鍵內容安全性
-
-要確保該WINDOWS帳號有權限 讀取/寫入
-
-![要確保該WINDOWS帳號有權限 讀取/寫入](dotblogs-6a859fa1-1561625808_79574.png)
-
-錯誤：讀取目錄列表失敗
-
-防火牆請打開 20-21 PORT
-
-控制連線 21 Port
-
-資料連線 20 Port
-
-被動模式：IIS FTP Firewall Support 裡面設定外網IP跟Ports
-
-![被動模式：IIS FTP Firewall Support 裡面設定外網IP跟Ports](dotblogs-6a859fa1-1564561715_68958.png)
-
-防火牆追加開放剛剛設定的Ports範圍
-
-Example:5000-6000
-
-![Example:5000-6000](dotblogs-6a859fa1-1564561727_5422.png)
-
-P.S. Windows 10 檔案總管 不支援 SSL 所以要另外裝 FTP Client
-
-參照：[Download FileZilla Client for Windows (64bit)](https://filezilla-project.org/download.php?type=client)
+[微軟的 IIS FTP over SSL 設定](https://learn.microsoft.com/en-us/iis/publish/using-the-ftp-service/using-ftp-over-ssl-in-iis-7) · [IIS FTP 防火牆設定](https://learn.microsoft.com/en-us/iis/publish/using-the-ftp-service/configuring-ftp-firewall-settings-in-iis-7)

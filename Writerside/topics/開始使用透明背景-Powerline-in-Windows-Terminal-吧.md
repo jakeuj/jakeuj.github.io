@@ -1,124 +1,19 @@
-# Windows Terminal Powerline
+# Windows Terminal 的透明背景與 PowerShell 提示字元
+
+<web-summary>分開設定 Terminal 的透明度、Nerd Font 與 Oh My Posh，逐層排查方框字和提示字元。</web-summary>
 
 > 首次發表：2021-02-01
 
----
+Windows Terminal 負責畫視窗，PowerShell 負責載入提示字元，字體負責畫出符號。我的舊設定用 powerline-go；改用 Oh My Posh 時，可以保留原先的色彩配置，分三步驗證。
 
-用了一陣子Mac之後
+1. 在 Terminal 的目標 PowerShell 設定檔選「外觀」，先單獨調整透明度。若只想改這一個設定檔，就避免修改所有設定檔的預設值。
+2. 安裝含圖示的 Nerd Font，重新開啟 Terminal 並在同一設定檔選擇該字體。字體名稱要用系統顯示的家族名稱。
+3. 確認目前 shell 找得到 `oh-my-posh`，先在單一 PowerShell 工作階段執行下列初始化。畫面正確後才將它加到自己使用的 `$PROFILE`，避免同時初始化兩套提示字元。
 
-用回Windows差異還是不少
-
-其中 Terminal 也是一項
-
-看看如何改成較相似的 Powerline
-
-背景也可以設定成半透明
-
-2021/8/24 補充
-
-將 dotnet core 的 Powershell 設定到 Rider 的 Terminal 路徑
-
-`pwsh`
-
-(`%USERPROFILE%\.dotnet\tools\pwsh.exe`)
-{ignore-vars="true"}
-
-![{ignore-vars="true"}](dotblogs-ebafa58a-1634788135.jpg)
-
----
-
-今天收到微軟一封信
-
-https://devblogs.microsoft.com/commandline/getting-started-with-windows-terminal/
-
-![https://devblogs.microsoft.com/commandline/getting-started-with-windows-terminal](https://store-images.s-microsoft.com/image/apps.64156.14050269303149694.7b8b314c-8217-47f4-8ecc-7a4c0b4488d2.e5859e84-ce21-48d7-a66d-7a864026df13?w=1399&h=792&q=90&format=jpg)
-
-其中這張預覽圖正中我心
-
-- 總之先照著下載一下 Windows Terminal
-
-[取得 Windows Terminal - Microsoft Store zh-TW](https://www.microsoft.com/zh-tw/p/windows-terminal/9n0dx20hk701?activetab=pivot:overviewtab)
-
-- 安裝新版 PowerShell
-
-[取得 PowerShell - Microsoft Store zh-TW](https://www.microsoft.com/zh-tw/p/powershell/9mz1snwt0n5d?rtc=1#activetab=pivot:overviewtab)
-
-- 安裝 Powerline 字型
-
-[Releases · microsoft/cascadia-code · GitHub](https://github.com/microsoft/cascadia-code/releases)
-
-- 設定 PowerShell
-
-[Windows Terminal Powerline Setup | Microsoft Docs](https://docs.microsoft.com/en-us/windows/terminal/tutorials/powerline-setup)
-
-```
-Install-Module posh-git -Scope CurrentUser
-Install-Module oh-my-posh -Scope CurrentUser
+```powershell
+oh-my-posh init pwsh | Invoke-Expression
 ```
 
-```
-notepad $PROFILE
-```
+透明度以百分比表示。在設定 JSON 中，`opacity` 與 `useAcrylic` 是外觀選項；Nerd Font 則由設定檔的 `font.face` 決定。若顏色正常但圖示變成方框，先查字體。若連提示字元文字都沒有改變，請確認新分頁用的是同一個 PowerShell 與 profile。此整理依官方文件，本次未在 Windows Terminal 實機驗證。
 
-> Import-Module posh-git
-> Import-Module oh-my-posh
-> Set-PoshPrompt Paradox
-
-最後一行可以改成自己要的主題樣式名稱
-
-https://github.com/JanDeDobbeleer/oh-my-posh#themes
-
-※ **重要的**
-
-腳本執行策略必須設置為**RemoteSigned**或**Unrestricted**才能運行配置文件腳本。運行此命令以查看當前的執行策略`Get-ExecutionPolicy`。[**了解有關執行策略的更多信息**](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies)
-
-[使用管理員權限執行 Windows PowerShell 並輸入以下命令允許遠端簽屬指令碼執行](https://ithelp.ithome.com.tw/articles/10028377)
-
-```
-Set-ExecutionPolicy RemoteSigned
-```
-
-- 設定 Windows Terminal
-
-畫面上方 Tab 向下箭頭按進去 > 設定 > 開啟Json設定檔 (左下方)
-
-![畫面上方 Tab 向下箭頭按進去 設定 開啟Json設定檔 (左下方)](dotblogs-ebafa58a-1612145191.jpg)
-
-於 profiles > defaults 加入設定
-
-```
-"profiles": {
-  "defaults": {
-    // Put settings here that you want to apply to all profiles.
-    // 啟用視窗透明度(這邊開了背景圖會比較白)
-    // "useAcrylic": true,
-    // "acrylicOpacity": 0.5,
-    // 背景透明度
-    "backgroundImageOpacity": 0.2,
-    // 背景圖片
-    "backgroundImage": "C:\\Users\\UserName\\Pictures\\332769.jpg",
-    // 主題設定
-    "colorScheme": "Tango Dark",
-    // 字型設定(請找PowerLine字型)
-    "fontFace": "Cascadia Code PL"
-  }
-}
-```
-
-主要是字型，不然會亂碼，其他隨意
-
-背景圖如果不註解，記得把路徑 backgroundImage 改成自己要的圖片
-
-這邊可以順便把 defaultProfile 改成下方 list 中的新版 PowerShell's GUID
-
-其中主題 colorScheme 可以改成自己要的樣式名稱
-
-https://docs.microsoft.com/en-us/windows/terminal/custom-terminal-gallery/custom-schemes
-
-這邊會覆蓋 PowerShell 的配色設定，也可以不設吃原本 PS 的主題配色
-
-![這邊會覆蓋 PowerShell 的配色設定，也可以不設吃原本 PS 的主題配色](dotblogs-ebafa58a-1612521497.jpg)
-
-acrylicOpacity 0.5 會比較亮
-
-![acrylicOpacity 0.5 會比較亮](dotblogs-ebafa58a-1612521140.jpg)
+[微軟的自訂提示字元教學](https://learn.microsoft.com/en-us/windows/terminal/tutorials/custom-prompt-setup) · [Terminal 外觀設定](https://learn.microsoft.com/en-us/windows/terminal/customize-settings/profile-appearance)

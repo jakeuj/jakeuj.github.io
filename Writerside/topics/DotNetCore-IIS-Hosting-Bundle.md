@@ -1,68 +1,19 @@
-# DotNetCore IIS Hosting Bundle
+# IIS Hosting Bundle 安裝後仍無法啟動 ASP.NET Core 怎麼查
+
+<web-summary>從 ANCM、應用程式的目標框架及託管模式區分 IIS 500.19、500.30 與 502.5。</web-summary>
 
 > 首次發表：2021-05-10
 
----
+要讓 IIS 接手 ASP.NET Core 網站，先確認伺服器已安裝 IIS，再安裝對應的 Windows Hosting Bundle。Bundle 會安裝 ASP.NET Core Module（ANCM），讓 IIS 能辨識發佈目錄中 web.config 的 aspNetCore 區段。若順序顛倒，微軟建議在安裝 IIS 後修復或再執行一次 Bundle 安裝程式。
 
-首先認明以下安裝套件
+**先看發佈方式。** Framework-dependent 的網站需要伺服器上有相容的共用執行階段，先看應用程式的 runtimeconfig.json，再用 `dotnet --list-runtimes` 對照 major 版本。Self-contained 把執行階段隨應用程式發佈，透過 IIS 託管時仍需 ANCM。若同機有多個 .NET 版本，要逐一核對各網站的目標與程序位元數。
 
-ASP.NET Core Runtime - Windows Hosting Bundle Installer
+| 畫面 | 第一個檢查點 |
+| --- | --- |
+| 500.19 | 查 IIS 詳細錯誤的組態檔、行號與 HRESULT。無法辨識 aspNetCore、設定重複或檔案權限不足都可能出現此碼。 |
+| 500.30 | In-process 應用程式啟動失敗。查 Windows 應用程式事件記錄，再從發佈目錄啟動程式，觀察設定與相依服務的錯誤。 |
+| 502.5 | Out-of-process 的後端程序沒能啟動或接受連線。核對 processPath、arguments、實際檔案及該服務帳號可用的環境。 |
 
-重點是 Runtime 不等於 Hosting Bundle
+在維護時段依官方程序重新啟動相關服務，並用同一網址重測。變更共用 IIS 服務前也要考慮其他網站。以上依 Microsoft Learn 整理，本次未在 Windows Server 實測。
 
-## 流程
-
-正確流程應該是先安裝 IIS 再安裝 Hosting Bundle
-
-## IIS
-
-伺服器角色新增IIS功能，一直下一步即可
-
-## Hosting Bundle
-
-各版本下載位置：https://dotnet.microsoft.com/download
-
-![各版本下載位置：https://dotnet.microsoft.com/download](dotblogs-66a63053-1620637926.jpg)
-
-Download .Net Core Runtime => Hosting Bundle
-
-![Download .Net Core Runtime = Hosting Bundle](dotblogs-66a63053-1620637980.jpg)
-
-這沒裝好會跑出 web.config 解析錯誤，大概是 IIS 不認識 AspNetCore Module V2
-
-**若裝載套件組合 (Hosting Bundle) 在 IIS 之前安裝，則必須對該套件組合安裝進行修復 (Repair)。**
-
-**請在安裝 IIS 之後，再次執行裝載套件組合安裝程式。**
-
-再點一次安裝檔然後選擇修復，再不行移除重裝吧
-
-## 500.19
-
-權限不足
-
-然後建立一個資料夾把 publish 出來的檔案丟進去
-
-把這站台右鍵內容安全性新增 IIS\_USER 賦予 完全控制 權限
-
-## 應用程式集區
-
-再到 IIS 新增站台 路徑選剛剛建立的資料夾
-
-到 應用程式集區 把新的應用程式  CLR 改成 沒有 Managed 程式碼
-
-## HTTP Error 502.5 - Process Failure
-
-我重啟站台是沒執行這段也可以正常運行
-
-如果你遇到 502.5，可以用管理員身分執行以下命令
-
-```
-net stop was /y
-net start w3svc
-```
-
-參照：
-
-https://docs.microsoft.com/zh-tw/aspnet/core/host-and-deploy/iis/hosting-bundle?view=aspnetcore-5.0
-
-https://blog.johnwu.cc/article/iis-run-asp-net-core.html
+[Hosting Bundle 安裝與修復](https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/iis/hosting-bundle?view=aspnetcore-10.0) · [IIS 啟動錯誤參考](https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/azure-iis-errors-reference?view=aspnetcore-10.0) · [舊筆記參考的 IIS 部署文章](https://blog.johnwu.cc/article/iis-run-asp-net-core.html)

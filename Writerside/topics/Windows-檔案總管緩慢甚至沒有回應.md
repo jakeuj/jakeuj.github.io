@@ -1,46 +1,19 @@
-# Windows 檔案總管緩慢甚至沒有回應
+# Windows 11 檔案總管變慢：先找出是哪個資料夾
+
+<web-summary>分別檢查首頁、下載資料夾與網路位置，保留能判斷問題來源的比較結果。</web-summary>
 
 > 首次發表：2023-04-11
 
----
+遇到總管一直轉圈時，我會開兩個視窗比較。同一台電腦若能立即開啟本機的小資料夾，只有「首頁」很慢，就先看首頁載入的最近檔案、常用資料夾與已失聯的網路位置；若只有「下載」慢，改查檔案數量、縮圖與資料夾範本。
 
-Windows 11 遇到開檔案很慢的問題
+## 首頁慢 {id="explorer-home"}
 
-查了一下發現 Windows 10 也同樣有問題
+在 Windows 11 的檔案總管開啟「⋯ → 選項」，將啟動位置改為「本機」，關閉後重新開啟。若時間明顯縮短，可逐一檢查首頁釘選的位置、離線磁碟以及最近檔案。清除歷程會影響最近項目的顯示，先記下比較結果再決定是否清除。
 
-感覺不是個案，紀錄一下解法
+## 只有下載資料夾慢 {id="downloads"}
 
-## 結論
+從內容的「自訂」頁檢查資料夾最佳化類型，改為「一般項目」後重開同一資料夾比較。先只套用這一層。若慢的是讀取網路檔案或雲端佔位檔，應用同一檔案的本機副本比較，避免把下載時間算成總管啟動時間。
 
-![結論](dotblogs-97c7eaa0-1681193094.jpg)
+2023 年原筆記記錄的是 Windows 11。本次依 Windows 支援文件整理，未在 24H2、25H2 分別重現；不同組建的選項名稱可能有差異。
 
-1. 打開檔案總管
-2. 右上角三個點
-3. 選項
-
-![選項](dotblogs-97c7eaa0-1681193151.jpg)
-
-1. 設定以本機開啟
-2. 不要顯示最近檔案與常用資料夾…等
-3. 清除紀錄
-4. 確定
-
-下載 資料夾 緩慢問題
-
-![下載 資料夾 緩慢問題](dotblogs-97c7eaa0-1681193677.jpg)
-
-1. 打開檔案總管
-2. 右上角三個點
-3. 內容
-
-![內容](dotblogs-97c7eaa0-1681193743.jpg)
-
-1. 最佳化此資料夾 > 一般項目
-2. 子資料夾
-3. 確定
-
-### 參照
-
-[[Windows] 只要兩步驟! 輕鬆解決總管檔案開啟緩慢問題](https://blog.impochun.com/win10-quick-access-problem-solve/)
-
-[修復Windows 11/10中載入緩慢的下載資料夾](https://www.thewindowsclub.com/fix-slow-loading-downloads-folder-in-windows-10)
+[Microsoft 的檔案總管說明](https://support.microsoft.com/en-us/windows/experience/fileexplorer/file-explorer-in-windows) · [原筆記參考的快速存取排查](https://blog.impochun.com/win10-quick-access-problem-solve/)

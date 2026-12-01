@@ -1,74 +1,20 @@
-# [Git] stash 和 shelve 的區別
+# Git stash 與 Rider Shelf：怎麼保存未提交修改
+
+<web-summary>實測 stash 的未追蹤檔、指定路徑與 apply，說明 Rider Shelf 的補丁適用場合。</web-summary>
 
 > 首次發表：2023-12-25
 
----
+要在 CLI 和 Rider 之間切換，我會用 Git stash：兩邊看到的是同一個儲存庫裡的 stash。若想從 IDE 選一組修改做成本機補丁，之後從 Shelf 選片段套回，Rider 的 Shelve 更直接。兩種暫存都應先確認保存範圍。
 
-Jetbrains IDE 內建 stash 和 shelve
+```bash
+git stash push -u -m "selected" -- tracked notes
+git stash show --include-untracked --name-only
+git stash apply --index
+git status --short
+```
 
-## 結論
+在隔離的本機 repo 實測，先修改已追蹤的 tracked 與 other，再新增未追蹤的 notes。上面的 push 暫存了 tracked 和 notes，other 留在工作樹。apply 後前兩個檔案回來，stash list 仍有該筆記錄。`--` 後面是 pathspec；`-u` 才把符合範圍的未追蹤檔一起收進去。
 
-我不知道差在哪
+在 Rider 建立 Shelf 時先核對所選變更，還原時再看差異預覽。跨分支或工作樹已變動時可能需要解衝突；要交給其他人長期協作，應將確認過的內容提交到分支。這次實測涵蓋 Git CLI，Shelf 的操作依 JetBrains 文件。
 
-- stash
-  - 會把改的檔案還原回未變更之前的檔案，同時將差異的部分暫存起來
-  - 之後可以再 unstash，把檔案在從原始版本變成剛剛修改後的內容
-- shelve
-  - 會把改的檔案還原回未變更之前的檔案，同時將差異的部分暫存起來
-  - 之後可以再 unshelve，把檔案在從原始版本變成剛剛修改後的內容
-
-## Shelve
-
-    1. Shelve
-
-![1. Shelve](dotblogs-557af885-1703499873.jpg)
-
-    2. 檔案會被還原
-
-![2. 檔案會被還原](dotblogs-557af885-1703499903.jpg)
-
-    3. UnShelve
-
-![3. UnShelve](dotblogs-557af885-1703499940.jpg)
-
-    4. 檔案會被復原
-
-![4. 檔案會被復原](dotblogs-557af885-1703499963.jpg)
-
-    5. 這些操作都不會在版控上留下紀錄
-
-## Stash
-
-1. 修改 appsettings.secrets.json
-
-![修改 appsettings.secrets.json](dotblogs-557af885-1703498250.jpg)
-
-    2. 選擇 git stash changes
-
-![2. 選擇 git stash changes](dotblogs-557af885-1703498295.jpg)
-
-    3. 輸入 stash 的訊息並建立該 stash
-
-![3. 輸入 stash 的訊息並建立該 stash](dotblogs-557af885-1703497497.jpg)
-
-    4. appsettings.secrets.json 已被還原回未更改的內容
-
-![4. appsettings.secrets.json 已被還原回未更改的內容](dotblogs-557af885-1703497536.jpg)
-
-    5. 選擇 git unstash changes
-
-![5. 選擇 git unstash changes](dotblogs-557af885-1703497692.jpg)
-
-    6. 選擇欲還原的 stash 並 Apply Stash
-
-![6. 選擇欲還原的 stash 並 Apply Stash](dotblogs-557af885-1703497723.jpg)
-
-    7. appsettings.secrets.json 會再變成該 stash 的內容
-
-![7. appsettings.secrets.json 會再變成該 stash 的內容](dotblogs-557af885-1703497761.jpg)
-
-    8. 這些操作都不會在版控上留下紀錄
-
-### 參照
-
-[idea中好用的git shelve changes和stash changes-CSDN博客](https://blog.csdn.net/eclipse1024/article/details/116352777)
+[Git stash 手冊](https://git-scm.com/docs/git-stash) · [Rider 的 Shelve 與 Stash](https://www.jetbrains.com/help/rider/Shelving_and_Unshelving_Changes.html)

@@ -337,6 +337,110 @@
       "updated": "2026-12-01",
       "date_basis": "依既有文章首次發表日期與主站對照表。",
       "update_summary": "改用 BookStore 新增圖書的授權案例，從權限定義、角色與服務端檢查說明如何驗證授權。"
+    },
+    {
+      "topic": "字型介紹-Noto(思源字體)-Sans-serif(無襯線)-Serif(襯線體)-Mono(等寬).md",
+      "url": "https://jakeuj.com/字型介紹-noto-思源字體-sans-serif-無襯線-serif-襯線體-mono-等寬.html",
+      "published": "2019-04-10",
+      "updated": "2026-12-01",
+      "date_basis": "依點部落舊文首發日期及既有正式網址登錄。",
+      "update_summary": "用一行中英混排區分 Sans、Serif、Mono 與 TC 字形，並說明桌面 TTC 與網頁 WOFF2 的選擇。"
+    },
+    {
+      "topic": "DotNetCore-IIS-Hosting-Bundle.md",
+      "url": "https://jakeuj.com/dotnetcore-iis-hosting-bundle.html",
+      "published": "2021-05-10",
+      "updated": "2026-12-01",
+      "date_basis": "依點部落舊文首發日期及既有正式網址登錄。",
+      "update_summary": "從 ANCM、應用程式的目標框架及託管模式區分 IIS 500.19、500.30 與 502.5。"
+    },
+    {
+      "topic": "Windows-檔案總管緩慢甚至沒有回應.md",
+      "url": "https://jakeuj.com/windows-檔案總管緩慢甚至沒有回應.html",
+      "published": "2023-04-11",
+      "updated": "2026-12-01",
+      "date_basis": "依點部落舊文首發日期及既有正式網址登錄。",
+      "update_summary": "分別檢查首頁、下載資料夾與網路位置，保留能判斷問題來源的比較結果。"
+    },
+    {
+      "topic": "開始使用透明背景-Powerline-in-Windows-Terminal-吧.md",
+      "url": "https://jakeuj.com/開始使用透明背景-powerline-in-windows-terminal-吧.html",
+      "published": "2021-02-01",
+      "updated": "2026-12-01",
+      "date_basis": "依點部落舊文首發日期及既有正式網址登錄。",
+      "update_summary": "分開設定 Terminal 的透明度、Nerd Font 與 Oh My Posh，逐層排查方框字和提示字元。"
+    },
+    {
+      "topic": "Migration-database-update-in-Rider.md",
+      "url": "https://jakeuj.com/migration-database-update-in-rider.html",
+      "published": "2018-12-25",
+      "updated": "2026-12-01",
+      "date_basis": "依點部落舊文首發日期及既有正式網址登錄。",
+      "update_summary": "用 SQLite 實測 dotnet ef 的新增、產生 SQL 與更新流程，對照 Rider 的目標專案及啟動專案。"
+    },
+    {
+      "topic": "如何在-ubuntu-設定開機自動執行-python-服務.md",
+      "url": "https://jakeuj.com/如何在-ubuntu-設定開機自動執行-python-服務.html",
+      "published": "2023-10-04",
+      "updated": "2026-12-01",
+      "date_basis": "依點部落舊文首發日期及既有正式網址登錄。",
+      "update_summary": "將 venv、工作目錄與執行帳號寫進 systemd unit，並用 journalctl 區分路徑、權限與程式錯誤。"
+    },
+    {
+      "topic": "[Git]-stash-和-shelve-的區別.md",
+      "url": "https://jakeuj.com/git-stash-和-shelve-的區別.html",
+      "published": "2023-12-25",
+      "updated": "2026-12-01",
+      "date_basis": "依點部落舊文首發日期及既有正式網址登錄。",
+      "update_summary": "實測 stash 的未追蹤檔、指定路徑與 apply，說明 Rider Shelf 的補丁適用場合。"
+    },
+    {
+      "topic": "C#-使用-CsvHelper-讀取Csv並略過前N行非Csv內容.md",
+      "url": "https://jakeuj.com/c-使用-csvhelper-讀取csv並略過前n行非csv內容.html",
+      "published": "2022-03-11",
+      "updated": "2026-12-01",
+      "date_basis": "依點部落舊文首發日期及既有正式網址登錄。",
+      "update_summary": "以 CsvHelper 33.1 實測辨認欄名、處理引號內逗號，並逐筆讀取資料。"
+    },
+    {
+      "topic": "IIS-10-架設-FTP-Over-SSL.md",
+      "url": "https://jakeuj.com/iis-10-架設-ftp-over-ssl.html",
+      "published": "2019-06-27",
+      "updated": "2026-12-01",
+      "date_basis": "依點部落舊文首發日期及既有正式網址登錄。",
+      "update_summary": "區分 FTPS 的 TLS 協商、身分驗證與被動資料連線，逐層排查 IIS 站台。"
+    },
+    {
+      "topic": "SFTP-to-WSL-on-Windows-11.md",
+      "url": "https://jakeuj.com/sftp-to-wsl-on-windows-11.html",
+      "published": "2022-06-01",
+      "updated": "2026-12-01",
+      "date_basis": "依點部落舊文首發日期及既有正式網址登錄。",
+      "update_summary": "先驗證 WSL 裡的 SSH 服務，再分辨 localhost、WSL2 NAT 與鏡像網路的連線範圍。"
+    },
+    {
+      "topic": "JetBrains-Rider-更改字型.md",
+      "url": "https://jakeuj.com/jetbrains-rider-更改字型.html",
+      "published": "2019-06-14",
+      "updated": "2026-12-01",
+      "date_basis": "依點部落舊文首發日期及既有正式網址登錄。",
+      "update_summary": "分辨 Rider 的編輯器與介面字型，並用同一段中英文測試字重、備援字體及行距。"
+    },
+    {
+      "topic": "LINQ-Join-with-Multiple-Conditions-in-On-Clause.md",
+      "url": "https://jakeuj.com/linq-join-with-multiple-conditions-in-on-clause.html",
+      "published": "2021-09-01",
+      "updated": "2026-12-01",
+      "date_basis": "依點部落舊文首發日期及既有正式網址登錄。",
+      "update_summary": "用跨店重複編號的資料，實測 LINQ 查詢語法、方法語法，以及 .NET 10 的 LeftJoin。"
+    },
+    {
+      "topic": "PowerShell-Self-Signed-Certificate.md",
+      "url": "https://jakeuj.com/powershell-self-signed-certificate.html",
+      "published": "2023-06-09",
+      "updated": "2026-12-01",
+      "date_basis": "依點部落舊文首發日期及既有正式網址登錄。",
+      "update_summary": "說明 P2S 上傳的 CER、用戶端安裝的 PFX，以及簽發關係、私鑰和信任範圍的核對方式。"
     }
   ],
   "featured": [

@@ -1,38 +1,19 @@
-# SFTP to WSL on Windows 11
+# Windows 11 透過 SFTP 連到自己的 WSL
+
+<web-summary>先驗證 WSL 裡的 SSH 服務，再分辨 localhost、WSL2 NAT 與鏡像網路的連線範圍。</web-summary>
 
 > 首次發表：2022-06-01
 
----
+若只想在同一台 Windows 編輯 WSL 裡的程式，可以直接用 VS Code 的 WSL 擴充套件開啟 Linux 資料夾。需要用 SFTP 用戶端測試傳輸時，WSL 裡必須有提供 SFTP 子系統的 SSH 伺服器。
 
-筆記下在 Windwos 11 安裝 WSL 並設定 SSH 連到 SFTP
+在 Ubuntu 安裝並啟用 OpenSSH Server 後，若要和 Windows 本身的 SSH 服務區分，可在 WSL 的 sshd 設定使用獨立埠，例如 `Port 2222`。先在 WSL 以 `sudo sshd -t` 驗證語法，再依該發行版的服務管理方式重載。用 `ss -ltn` 核對監聽埠。
 
-1. 安裝 WSL：[安裝 WSL | Microsoft Docs](https://docs.microsoft.com/zh-tw/windows/wsl/install)
-   - `wsl --install -d Ubuntu-20.04`
-2. 建立金鑰：[ssh启动错误：no hostkeys available— exiting](https://wangxianggit.github.io/sshd%20no%20hostkeys%20available/)
-{ignore-vars="true"}
-   - `sudo su`
-   - `ssh-keygen -t dsa -f /etc/ssh/ssh_host_dsa_key`
-   - `ssh-keygen -t rsa -f /etc/ssh/ssh_host_rsa_key`
-   - `chmod 600 /etc/ssh/ssh_host_dsa_key`
-   - `chmod 600 /etc/ssh/ssh_host_rsa_key`
-3. 設定 SSH：[A step by step tutorial on how to automatically start ssh server on boot on the Windows Subsystem for Linux](https://gist.github.com/dentechy/de2be62b55cfd234681921d5a8b6be11)
-   - sudo vi /etc/ssh/sshd\_config
-     - `Port=2222`
-     - `PasswordAuthentication=yes`
-     - `:wq`
-   - `sudo service ssh --full-restart`
-4. 承第3步驟：可能重開時需要手動啟動 SSH 服務
-   - `sudo service ssh start`
-5. 連到 SFTP：[sftp from Windows-10-v-1803 into WSL Ubuntu-18.04 ssh-server… won't connect](https://github.com/microsoft/WSL/issues/3303)
-   - `sftp -v -P 2222 jakeuj@localhost`
-6. 正常應該會成功連到 SFTP
-   - `sftp>`
-7. 建立使用者金鑰：[[教學] 產生SSH Key並且透過KEY進行免密碼登入](https://xenby.com/b/220-%E6%95%99%E5%AD%B8-%E7%94%A2%E7%94%9Fssh-key%E4%B8%A6%E4%B8%94%E9%80%8F%E9%81%8Ekey%E9%80%B2%E8%A1%8C%E5%85%8D%E5%AF%86%E7%A2%BC%E7%99%BB%E5%85%A5)
-{ignore-vars="true"}
-   - `ssh-keygen`
-   - `cp ~/.ssh/id_rsa.pub ~/.ssh/authorized_keys`
-   - `cp ~/.ssh/id_rsa /mnt/d/`
-8. 使用私鑰 `D:\id_rsa` 進行 SFTP 登入：[FileZilla](https://filezilla-project.org/)
-9. 或是用 Docker 架：[[Docker] 使用 Docker 建置 FTP(SFTP) 環境](https://mileslin.github.io/2020/02/%E4%BD%BF%E7%94%A8-Docker-%E5%BB%BA%E7%BD%AE-FTP-SFTP-%E7%92%B0%E5%A2%83/)
-{ignore-vars="true"}
-   - `docker run -p 2223:22 -d atmoz/sftp miles:123456:::upload`
+```powershell
+sftp -P 2222 linuxuser@localhost
+```
+
+以 WSL 內實際存在的 Linux 使用者取代範例帳號。第一次連線前，核對伺服器主機金鑰指紋。若 localhost 就連不上，先查 WSL 是否運作、哪個服務占用埠，再查用戶端設定。若本機成功、其他電腦失敗，兩者測的是不同路徑。
+
+WSL2 的 NAT 與 mirrored 模式對區域網路連入的行為不同，鏡像網路還受 Windows 與 Hyper-V 防火牆約束。本機檔案交換通常只需 localhost。以上依微軟文件整理，本次未在 Windows 11 測試遠端連入。
+
+[WSL 網路模式](https://learn.microsoft.com/en-us/windows/wsl/networking) · [VS Code：在 WSL 開發](https://code.visualstudio.com/docs/remote/wsl)
