@@ -50,19 +50,11 @@ private void ConfigureAuthentication(ServiceConfigurationContext context,
 }
 ```
 
-### prompt
+### 如何驗證登入提示 {id="verify-prompt"}
 
-選用
+在有登入工作階段的瀏覽器啟動一次新的 OpenID Connect challenge，再觀察身分提供者是否要求重新驗證。若應用程式直接沿用自己的登入工作階段，這次請求根本不會進到 Microsoft 登入頁，調整 `Prompt` 也看不到效果。重新驗證時可用的登入方式取決於租用戶原則與使用者的驗證方法。
 
-表示必要的使用者互動類型。
-
-目前的有效值只有 'login'、'none'、'select\_account' 和 'consent'。
-
-- prompt=login 會強制使用者在該要求上輸入認證，否定單一登入。
-- prompt=none 相反-它會確保不會對使用者顯示任何互動式提示。
-  如果要求無法透過單一登入以無訊息方式完成，Microsoft 身分識別平臺將會傳回錯誤。
-- prompt=select\_account 會將使用者傳送至帳戶選擇器，工作階段中記下的所有帳戶都會出現在當中。
-- prompt=consent 會在使用者登入之後觸發 OAuth 同意對話方塊，詢問使用者是否要授與權限給應用程式。
+[Microsoft 身分識別平台的 OpenID Connect 登入請求](https://learn.microsoft.com/en-us/entra/identity-platform/v2-protocols-oidc#send-the-sign-in-request)
 
 ### 參照
 

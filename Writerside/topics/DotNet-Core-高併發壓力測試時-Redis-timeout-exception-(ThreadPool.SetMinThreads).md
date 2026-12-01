@@ -1,57 +1,15 @@
 # DotNet Core Redis Timeout
 
+<web-summary>壓測遇到 StackExchange.Redis 逾時時，對照 Redis 命令佇列與 .NET 執行緒集區，分辨用戶端排隊和伺服器延遲。</web-summary>
+
 > 首次發表：2018-07-18
 
----
+2018 年在約一千個請求的壓測裡，我碰到 Redis 逾時。換過前端 Web 伺服器後仍能遇到同樣的問題。當年的記錄看過 dotnet 程序的執行緒數，也試過調整 ThreadPool 的最小執行緒數；沒有留下足以證明單一根因的延遲分布。
 
-主要紀錄 DevOps 壓力測試 1000 request 失敗
+## 怎麼區分是哪裡在等 {id="measure-timeouts"}
 
-追根究柢是 dotnet core 預設不像 IIS 會預先生一堆線程
+保留第一次逾時的操作名稱與時間，再比較同時段的用戶端 CPU、執行緒集區佇列長度，以及 Redis 端的命令延遲。若應用程式佇列變長而 Redis 端操作很快，先找出同步等待非同步工作或長時間占用工作執行緒的程式碼。如果慢的是 Redis 命令本身，增加 .NET 執行緒只會讓更多呼叫一起等待。
 
-而 OS 每秒又限制只能生 2 thread 出來
+`ThreadPool.SetMinThreads` 影響整個程序。測試前記下原值，以相同負載比較錯誤率、尾端延遲與 CPU，再決定是否保留。舊筆記觀察到的執行緒增加速度只適用於當次環境。
 
-導致瞬間湧入連線時 thread 跟不上最後拒絕連線
-
-最後要去設定 ThreadPool.SetMinThreads(...)
-
-Redis 在瞬間大量 Request 逾時問題
-
-把站台從 Apache 搬到 IIS 也一樣
-
-查了半天最後參照 Redis 文章
-
-https://stackexchange.github.io/StackExchange.Redis/Timeouts
-
-其中 DotNet Core 要用程式碼設定
-
-https://msdn.microsoft.com/library/system.threading.threadpool.setminthreads.aspx
-
-雖然有環境變數跟登錄檔的設定方式
-
-但我實測沒作用
-
-也可能是哪邊弄錯了
-
-但最後乖乖更新程式
-
-壓測一台一千有過
-
-監看dotnet.exe的thread數
-
-可以瞬間來到九百多一千
-
-原本每秒只會增加2條thread
-
-導致逾時
-
-- In ASP.NET, use the [“minIoThreads” configuration setting](https://msdn.microsoft.com/en-us/library/7w2sway1(v=vs.71).aspx) under the `<processModel>` configuration element in `machine.config`. According to Microsoft, you can’t change this value per site by editing your web.config (even when you could do it in the past), so the value that you choose here is the value that all your .NET sites will use. Please note that you don’t need to add every property if you put autoConfig in false, just putting autoConfig=”false” and overriding the value is enough:
-
-```
-
-<processModel autoConfig="false" minIoThreads="250" />
-```
-
-> **Important Note:** the value specified in this configuration element is a *per-core* setting. For example, if you have a 4 core machine and want your minIOThreads setting to be 200 at runtime, you would use `<processModel minIoThreads="50"/>`.
-
-- Outside of ASP.NET, use the [ThreadPool.SetMinThreads(…)](https://docs.microsoft.com/en-us/dotnet/api/system.threading.threadpool.setminthreads?view=netcore-2.0#System_Threading_ThreadPool_SetMinThreads_System_Int32_System_Int32_) API.
-- In .Net Core, add Environment Variable COMPlus\_ThreadPool\_ForceMinWorkerThreads to overwrite default MinThreads setting, according to [Environment/Registry Configuration Knobs](https://github.com/dotnet/coreclr/blob/master/Documentation/project-docs/clr-configuration-knobs.md) - You can also use the same ThreadPool.SetMinThreads() Method as described above.
+[StackExchange.Redis 的逾時診斷](https://github.com/StackExchange/StackExchange.Redis/blob/main/docs/Timeouts.md) · [ThreadPool.SetMinThreads 的影響與注意事項](https://learn.microsoft.com/en-us/dotnet/api/system.threading.threadpool.setminthreads)

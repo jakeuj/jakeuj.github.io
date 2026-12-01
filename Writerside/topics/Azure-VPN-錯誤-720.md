@@ -2,24 +2,8 @@
 
 > 首次發表：2023-10-25
 
----
+Windows 建立 VPN 連線時回報錯誤 720，我會先記下使用的 VPN 設定檔和發生時間，並確認同一個設定在其他裝置上的結果。若僅這台 Windows 失敗，值得檢查本機網路介面；多台同時失敗則應一併向管理員確認閘道與近期設定變動。
 
-錯誤 720：無法連線到 VPN 連線
+Microsoft 的疑難排解列有檢查介面繫結與重新安裝 WAN Miniport 驅動程式等不同情境。修復介面會影響目前連線，遠端維護前先準備其他登入方式，對照症狀再採用該情境的修復步驟。原筆記沒有留下足以判定這次故障原因的記錄。
 
-## 結論
-
-1. 開**啟 裝置管理員**。
-2. 以滑鼠右鍵按一下名稱開頭為 「WAN Miniport」 的所有網路介面卡，然後選取 [ **卸載裝置]**。 以下是您可能會觀察到的一些介面卡：
-   - WAN Miniport (IP)
-   - WAN Miniport (IPv6)
-   - WAN Miniport (GRE)
-   - WAN Miniport (L2TP)
-   - WAN Miniport (網路監視器)
-   - WAN Miniport (PPPOE)
-   - WAN Miniport (PPTP)
-   - WAN Miniport (SSTP)
-3. 在 [裝置管理員] 功能表列上，選取 [**動作**>**掃描] 以取得硬體變更**。 這會自動重新安裝 WAN Miniport 裝置。
-
-## 參照
-
-[當您嘗試建立 VPN 連線時，發生「錯誤 720：無法連線到 VPN 連線」 - Windows Server | Microsoft Learn](https://learn.microsoft.com/zh-tw/troubleshoot/windows-server/networking/troubleshoot-error-720-when-establishing-a-vpn-connection#scenario-3-reinstall-wan-miniport-ip-interface-drivers)
+[Microsoft Learn 的 VPN 錯誤 720 排查與修復情境](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-error-720-when-establishing-a-vpn-connection)

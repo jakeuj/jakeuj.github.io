@@ -4,27 +4,9 @@
 
 ---
 
-hcaptcha 是一套免費圖形驗證服務
+這篇記錄在 ASP.NET Core 表單接上 hCaptcha 的流程。前端顯示挑戰，送出後由後端向 hCaptcha 驗證本次回應，再決定要不要接受表單。伺服器端的驗證資料應由部署環境提供。
 
-Cloudflare 就宣布換掉 Google reCAPTCHA
-
-改成可在中國等地使用的 hCaptcha
-
-這邊主要紀錄一下 dotnet core 實作流程
-
-## 簡介
-
-> „CDN及安全服務業者Cloudflare就宣布換掉Google reCAPTCHA，改用hCaptcha
->
-> „不出售個人資料，僅蒐集必要的個人資訊，且明白揭露
->
-> „速度和解析率都優於競爭對手
->
-> „提供視障等其他不便人士的輔助功能
->
-> „可在中國等地使用
->
-> „產生新CAPTCHA也相當快速
+舊筆記提到 Cloudflare 在 2020 年的服務選擇，歷史背景見 [iThome 當時的報導](https://www.ithome.com.tw/news/136936)。
 
 ## 新增 .NetCore (5.0) WebApplication 專案
 

@@ -2,33 +2,10 @@
 
 > 首次發表：2023-09-05
 
----
+下載練習檔後，我在筆記本找不到教學指定的 `#TODO`。實際的註解在井字號後面留了空格，搜尋 `TODO` 就能定位到要補的儲存格。先依序執行前面的設定與資料準備，才能在同一個核心裡使用已經載入的物件。
 
-訓練 Model
-
-## 摘要
-
-In this section, you will train your model locally using TensorFlow.
-
-**Note:** This lab adapts and extends the official [TensorFlow BERT text classification tutorial](https://www.tensorflow.org/text/tutorials/classify_text_with_bert) to utilize Vertex AI services.
-
-See the tutorial for additional coverage on fine-tuning BERT models using TensorFlow.
-
-### Build and compile a TensorFlow BERT sentiment classifier
-
-1. Fill out the `#TODO` section to add a `hub.KerasLayer` for BERT text preprocessing.
-2. Fill out the `#TODO` section to add a `hub.KerasLayer` for BERT text encoding.
-3. Fill out the `#TODO` section to save your BERT sentiment classifier locally.
-   You should save it to the `./bert-sentiment-classifier-local` directory.
-
-## 實作
-
-1. Fill out the `#TODO` section to add a `hub.KerasLayer` for BERT text preprocessing.
-
-※ 這邊要搜尋 `# TODO` 而不是 `#TODO` 否則會找不到正確位置 (我這邊是找 `TODO`)
+這一格負責文字前處理。先拿一小筆句子檢查前處理層的輸出，再把結果交給 BERT 編碼器；如此可以區分資料形狀或型別問題與模型訓練問題。舊筆記沒有保留完整一輪的訓練指標。
 
 ![※ 這邊要搜尋 # TODO 而不是 #TODO 否則會找不到正確位置 (我這邊是找 TODO)](dotblogs-c999bdd2-1693901944.jpg)
 
-參照
-
-[Build and Deploy Machine Learning Solutions with Vertex AI: Challenge Lab | Google Cloud Skills Boost](https://www.cloudskillsboost.google/focuses/22019?parent=catalog)
+[TensorFlow 的 BERT 文字分類示例](https://www.tensorflow.org/text/tutorials/classify_text_with_bert) · [原實驗](https://www.cloudskillsboost.google/focuses/22019?parent=catalog)

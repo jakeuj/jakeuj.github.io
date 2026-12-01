@@ -2,79 +2,14 @@
 
 > 首次發表：2016-08-01
 
----
+這是 2016 年維護舊 PHP 主機時留下的版本記錄。當年的做法用 yum 啟用額外套件庫，再從該套件庫安裝 PHP。接手同年代的主機時，可以先用以下唯讀指令分辨命令列正在跑的版本、RPM 安裝紀錄和已啟用的套件庫。
 
-在 CentOS/RHEL 7.1, 6.7 and 5.11 版本上用yum安裝  PHP 5.4
-
-### 在CentOS 7下(包含安裝EPEL)
-
+```bash
+php -v
+rpm -q php php-cli
+yum repolist enabled
 ```
 
-wget http://dl.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7-7.noarch.rpm
-wget http://rpms.famillecollet.com/enterprise/remi-release-7.rpm
-rpm -Uvh remi-release-7*.rpm epel-release-7*.rpm
-```
+若網站與命令列顯示的版本不同，請另查 Web 伺服器實際連到的 PHP-FPM 服務或載入的模組。PHP 5.4 已結束上游維護。要搬遷既有應用，可以先列出使用中的擴充套件，再在隔離的測試環境驗證新版 PHP 的相容性。舊套件庫網址和 2016 年的安裝輸出不適合作為今天的安裝依據。
 
-如果您原本就已經裝過EPEL則執行下面指令：
-
-```
-
-wget http://rpms.famillecollet.com/enterprise/remi-release-7.rpm
-rpm -Uvh remi-release-7*.rpm
-```
-
-### 在CentOS 6下(包含安裝EPEL)
-
-```
-
-wget http://dl.fedoraproject.org/pub/epel/6/i386/epel-release-6-8.noarch.rpm
-wget http://rpms.famillecollet.com/enterprise/remi-release-6.rpm
-rpm -Uvh remi-release-6*.rpm epel-release-6*.rpm
-```
-
-如果您原本就已經裝過EPEL則執行下面指令：
-
-```
-
-wget http://rpms.famillecollet.com/enterprise/remi-release-6.rpm
-rpm -Uvh remi-release-6*.rpm
-```
-
-## 啟動程式庫(Repo,repository)
-
-vi /etc/yum.repos.d/remi.repo
-
-我們需要確認第一階段`[remi]`是啟用狀態。
-
-```
-
-[remi]
-name=Les RPM de remi pour Enterprise Linux 6 - $basearch
-#baseurl=http://rpms.famillecollet.com/enterprise/6/remi/$basearch/
-mirrorlist=http://rpms.famillecollet.com/enterprise/6/remi/mirror
-enabled=1
-gpgcheck=1
-gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-remi
-```
-
-這一行`enabled=1`確認要設定！
-
-## Installing PHP
-
-輸入以下指令安裝 php
-
-```
-
-sudo yum install php php-gd php-mysql php-ZendFramework
-```
-
-php-gd php-mysql php-ZendFramework　是額外的不需要可以不裝
-
-```
-
-rpm -qa |grep php
-```
-
-以上指令可以查安裝了php相關的甚麼套件
-
-參照：[專題文章：如何在CentOS 6和CentOS 7上安裝PHP 5.4、5.5或5.6版本](https://www.cadch.com/modules/news/article.php?storyid=227)
+[PHP 已停止支援的版本](https://www.php.net/eol.php) · [舊文參考的 CADCH 套件安裝文章](https://www.cadch.com/modules/news/article.php?storyid=227)

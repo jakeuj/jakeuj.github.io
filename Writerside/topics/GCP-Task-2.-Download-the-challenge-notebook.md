@@ -2,62 +2,12 @@
 
 > 首次發表：2023-09-05
 
----
+在 Workbench 開好的 JupyterLab 裡，這一步要找的是練習檔 `vertex-challenge-lab.ipynb`。舊筆記裡的目錄是 `quests/vertex-ai/vertex-challenge-lab`，位於 Google 的 training-data-analyst 儲存庫。先確認工作目錄和檔名，再處理相依套件，可避免把套件裝到別的練習環境。
 
-下載課程所需原始檔
-
-參照
-
-[Build and Deploy Machine Learning Solutions with Vertex AI: Challenge Lab | Google Cloud Skills Boost](https://www.cloudskillsboost.google/focuses/22019?parent=catalog)
-
-指示
-
-> 1. In your notebook, click the terminal.
-> 2. Clone the repo:
->    `git clone https://github.com/GoogleCloudPlatform/training-data-analyst`
-> 3. Install the required packages for the lab:
->    `cd training-data-analyst/quests/vertex-ai/vertex-challenge-lab`
->    `pip install -U -r requirements.txt --user`
-> 4. Go to the enclosing folder: `training-data-analyst/quests/vertex-ai/vertex-challenge-lab`.
-> 5. Open the notebook file `vertex-challenge-lab.ipynb`.
-> 6. In the **Setup** section, define your `PROJECT_ID`, `GCS_BUCKET`, and `USER` variables.
->
-> All the rest code to import and pre-process the dataset has been provided for you.
->
-> The rest of the steps will be inside the notebook file.
->
-> You should refer back to this lab guide to check your progress and get some hints.
-
-1. In your notebook, click the terminal.
-
-![In your notebook, click the terminal.](dotblogs-249e9ecd-1693900421.jpg)![In your notebook, click the terminal. 2](dotblogs-249e9ecd-1693900472.jpg)![In your notebook, click the terminal. 3](dotblogs-249e9ecd-1693900501.jpg)
-
-1. Clone the repo:
-`git clone https://github.com/GoogleCloudPlatform/training-data-analyst`
-
-![git clone https://github.com/GoogleCloudPlatform/training-data-analyst](dotblogs-249e9ecd-1693900672.jpg)
-
-1. Install the required packages for the lab:
-`cd training-data-analyst/quests/vertex-ai/vertex-challenge-lab`
-`pip install -U -r requirements.txt --user`
-
-![pip install -U -r requirements.txt --user](dotblogs-249e9ecd-1693900740.jpg)
-
-1. Go to the enclosing folder: `training-data-analyst/quests/vertex-ai/vertex-challenge-lab`.
-
-2. Open the notebook file `vertex-challenge-lab.ipynb`.
+開啟檔案後，我在 Setup 儲存格填入這次實驗的專案與儲存空間名稱。若匯入套件失敗，先在筆記本執行 `import sys; print(sys.executable)` 確認核心使用的直譯器，再對照安裝套件時的環境。環境和資料位置都正確，才繼續訓練。
 
 ![Open the notebook file vertex-challenge-lab.ipynb.](dotblogs-249e9ecd-1693900854.jpg)
 
-1. In the **Setup** section, define your `PROJECT_ID`, `GCS_BUCKET`, and `USER` variables.
-
-![In the Setup section, define your PROJECTID, GCSBUCKET, and USER variables.](dotblogs-249e9ecd-1693901201.jpg)
-
-- 將專案Id與Storage名稱填進去Setup區段
-
 ![將專案Id與Storage名稱填進去Setup區段](dotblogs-249e9ecd-1693901278.jpg)![將專案Id與Storage名稱填進去Setup區段 2](dotblogs-249e9ecd-1693903357.jpg)
-> 我們已經為您提供了導入和預處理數據集的所有其餘代碼。
->
-> 其餘步驟將在筆記本文件中進行。
->
-> 您應該參考本實驗指南來檢查您的進度並獲得一些提示。
+
+[Google 課程原始碼](https://github.com/GoogleCloudPlatform/training-data-analyst) · [原實驗](https://www.cloudskillsboost.google/focuses/22019?parent=catalog) · [下一步：在筆記本訓練模型](GCP-Task-3.-Build-and-train-your-model-locally-in-a-Vertex-notebook.md)

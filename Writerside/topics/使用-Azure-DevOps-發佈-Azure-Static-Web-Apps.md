@@ -208,30 +208,8 @@ steps:
 
 存檔之後就會觸發 CI/CD, 可以到 azure 提供的 app url 看到自己的網站，之後只要 psuh 到 main 就會自動 build & publish
 
-## 簡介
+## 部署後檢查 {id="verify-deployment"}
 
-[什麼是 Azure Static Web Apps？ | Microsoft Docs](https://docs.microsoft.com/zh-tw/azure/static-web-apps/overview#key-features)
+開啟部署網址並直接重整一個前端子路徑。首頁正常、子路徑回 404 時，先確認發佈目錄裡有隨成品部署的 `staticwebapp.config.json`，再檢查路由 fallback。若連首頁也沒有本次變更，回到 Pipeline 對照建置輸出與部署工作的輸入目錄。
 
-## **主要功能**
-
-- **Web 裝載**，適用於像是 HTML、CSS、JavaScript 與影像等靜態內容。
-- Azure Functions 提供的 **整合式 API** 支援，以及使用標準帳戶連結現有 Azure Functions 應用程式的選項。
-- **卓越的 GitHub 與 Azure DevOps 整合**，其中存放庫變更會觸發建置和部署。
-- **全域散發** 靜態內容，將內容放在更接近使用者的範圍。
-- **免費的 SSL 憑證**，會自動更新。
-- **自訂網域**，為您的應用程式提供品牌的自訂。
-- **無縫安全性模型**，會在呼叫 API 時使用反向 Proxy，這不需要 CORS 設定。
-- Azure Active Directory、GitHub 和 Twitter 的 **驗證提供者** 整合。
-- **可自訂的授權角色定義** 和指派。
-- **後端路由規則** 能夠完全控制您所提供的內容和路由。
-- **產生的暫存版本**，由提取要求提供支援，讓您的網站在發佈前先啟用預覽版本。
-
-## **如何使用 Static Web Apps**
-
-- **建置新式 Web 應用程式**，使用像是 [Angular](https://docs.microsoft.com/zh-tw/azure/static-web-apps/getting-started?tabs=angular)、[React](https://docs.microsoft.com/zh-tw/azure/static-web-apps/getting-started?tabs=react)、[Svelte](https://docs.microsoft.com/zh-tw/learn/modules/publish-app-service-static-web-app-api/)、[Vue](https://docs.microsoft.com/zh-tw/azure/static-web-apps/getting-started?tabs=vue) 的 JavaScript 架構和程式庫，或使用 [Blazor](https://docs.microsoft.com/zh-tw/azure/static-web-apps/deploy-blazor) 建立具有 [Azure Functions](https://docs.microsoft.com/zh-tw/azure/static-web-apps/apis) 後端的 WebAssembly 應用程式。
-- **發佈靜態網站**，使用像是 [Gatsby](https://docs.microsoft.com/zh-tw/azure/static-web-apps/publish-gatsby)、[Hugo](https://docs.microsoft.com/zh-tw/azure/static-web-apps/publish-hugo)、[VuePress](https://docs.microsoft.com/zh-tw/azure/static-web-apps/publish-vuepress) 的架構。
-- **部署 Web 應用程式**，使用像是 [Next.js](https://docs.microsoft.com/zh-tw/azure/static-web-apps/deploy-nextjs) 和 [Nuxt.js](https://docs.microsoft.com/zh-tw/azure/static-web-apps/deploy-nuxtjs) 的架構。
-
-## 定價
-
-![定價](dotblogs-0f3596f6-1629964907.jpg)
+[Azure Static Web Apps 的路由與設定檔](https://learn.microsoft.com/en-us/azure/static-web-apps/configuration)
