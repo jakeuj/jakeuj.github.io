@@ -77,6 +77,10 @@ Jakeuj 筆記本整理 .NET、ABP、Azure、GCP、Docker、AI 工具、macOS 與
 
 ## 重大更新
 
+- [Windows Update 0x8024401C：從更新來源查逾時原因](Windows-Update-Error-Code-0x8024401c.md) — 2026-12-01
+
+  移除刪除更新原則的舊建議，依微軟文件區分 HTTP 408、名稱解析與 Proxy 驗證，補上 WSUS 掃描來源及連線檢查。
+
 - [ASP.NET Core 的 HSTS 與 HTTPS 重新導向](HSTS-And-HTTPS-Redirection-In-ASP-NET-Core.md) — 2026-11-26
 
   更正 HSTS 回應標頭與瀏覽器行為，補上 .NET 10 的 Program.cs、反向代理轉址迴圈排查及 curl 驗證。
@@ -92,10 +96,6 @@ Jakeuj 筆記本整理 .NET、ABP、Azure、GCP、Docker、AI 工具、macOS 與
 - [MiniExcel 用樣板產生 Excel：1.x 與 2.0 寫法、串流回傳與常見錯誤](https://jakeuj.com/c-net-excel-miniexcel.html) — 2026-11-25
 
   改以 1.47.1 與 2.0.0 實測重寫：新增 2.0 的 FillTemplate 寫法、API 串流回傳、合計公式、可用型別對照、常見錯誤，以及升級 2.0 的編譯錯誤。
-
-- [SQL Server 服務無法啟動 Error 1069：帳號密碼與 LocalDB 的判斷](MSSQL-Local-Db-服務無法啟動-Error-1069.md) — 2026-11-25
-
-  依微軟文件重寫：先分服務帳號類型，再用事件 7038、7041 找原因；更正 LocalDB 不是 Windows 服務，補上 LocalDB 排查與 PowerShell 服務名稱的引號陷阱。
 
 <!-- publications:end -->
 

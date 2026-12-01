@@ -321,6 +321,14 @@
       "date_basis": "原文首次發表日期 2023-12-25；正式 URL 已依既有公開頁 canonical 確認",
       "updated": "2026-11-26",
       "update_summary": "改寫 Git 忽略規則與索引的區別，實測規則優先順序、linked worktree 共用 exclude、取消旗標與 sparse-checkout。"
+    },
+    {
+      "topic": "Windows-Update-Error-Code-0x8024401c.md",
+      "url": "https://jakeuj.com/windows-update-error-code-0x8024401c.html",
+      "published": "2021-03-17",
+      "date_basis": "依 2021-03-17 舊文首發日期與既有公開頁 canonical 登錄。",
+      "updated": "2026-12-01",
+      "update_summary": "移除刪除更新原則的舊建議，依微軟文件區分 HTTP 408、名稱解析與 Proxy 驗證，補上 WSUS 掃描來源及連線檢查。"
     }
   ],
   "featured": [

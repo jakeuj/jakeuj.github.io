@@ -418,7 +418,7 @@
             <toc-element topic="Share-Wifi.md" />
             <toc-element topic="Windows-檔案總管緩慢甚至沒有回應.md" />
             <toc-element topic="Windows-11-Windows-Defender-打不開.md" />
-            <toc-element topic="Windows-Update-Error-Code-0x8024401c.md" />
+            <toc-element topic="Windows-Update-Error-Code-0x8024401c.md" toc-title="Windows Update 0x8024401C" />
             <toc-element topic="開始使用透明背景-Powerline-in-Windows-Terminal-吧.md" />
             <toc-element topic="windows-terminal-add-git-bash.md"/>
             <toc-element topic="Windows-10-bash-ll.md" />

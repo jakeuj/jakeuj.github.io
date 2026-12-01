@@ -212,6 +212,12 @@
 
   Error 1069 是 Windows 服務無法用設定的帳號登入。依服務帳號判斷密碼要留空或更新，用事件 7038、7041 找原因；LocalDB 不是 Windows 服務，改用 sqllocaldb 排查。
 
+## 2021 {#year-2021-1}
+
+- [Windows Update 0x8024401C：從更新來源查逾時原因](Windows-Update-Error-Code-0x8024401c.md) — 2021-03-17
+
+  Windows Update 回報 0x8024401C 時，先辨認裝置向 WSUS 或 Microsoft 掃描更新，再分別檢查 DNS、連接埠、Proxy 和更新記錄。
+
 ## 2019 {#year-2019-1}
 
 - [ASP.NET Core 的 HSTS 與 HTTPS 重新導向](HSTS-And-HTTPS-Redirection-In-ASP-NET-Core.md) — 2019-12-18
