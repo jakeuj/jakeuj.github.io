@@ -1,6 +1,6 @@
 # PostgreSQL
 
-Start typing here...
+用容器啟動 PostgreSQL 時，先對照主機連接埠、容器連接埠和資料保存位置。
 
 ![postgresql.png](postgresql.png){style="block"}
 

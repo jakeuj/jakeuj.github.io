@@ -1,6 +1,6 @@
 # toc-element
 
-Start typing here...
+Writerside 側欄可以直接連到網址。下列範例保留產生目錄項目時用到的 XML 屬性。
 
 ## .tree
 

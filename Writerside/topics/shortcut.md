@@ -1,6 +1,6 @@
 # shortcut
 
-Start typing here...
+Writerside 可以在內文顯示固定按鍵組合，也可以引用 keymap 中的操作。下方對照兩種寫法與顯示結果。
 
 ## 本地自定義快捷鍵
 

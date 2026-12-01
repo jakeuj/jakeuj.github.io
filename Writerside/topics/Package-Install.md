@@ -1,6 +1,6 @@
 # Package Install
 
-Start typing here...
+遠端 PyCharm 的套件安裝失敗時，先核對錯誤輸出指向的 Python 路徑與遠端環境。
 
 ## 遠端無法安裝套件
 

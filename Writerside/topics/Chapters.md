@@ -1,6 +1,6 @@
 # Chapters
 
-Start typing here...
+以下用 Writerside 的章節和操作步驟示範折疊區塊的寫法。
 
 ## 縮合
 

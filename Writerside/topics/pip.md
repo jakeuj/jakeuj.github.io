@@ -1,6 +1,6 @@
 # pip
 
-Start typing here...
+這份筆記記錄 Ubuntu 上安裝 pip 與檢查套件環境的步驟。
 
 ## Install pip
 

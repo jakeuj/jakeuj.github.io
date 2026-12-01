@@ -1,6 +1,6 @@
 # Install
 
-Start typing here...
+從 Ubuntu Desktop 安裝映像開始，先準備開機媒體，再核對安裝的目標磁碟。
 
 ## Download
 
