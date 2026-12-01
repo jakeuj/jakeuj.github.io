@@ -459,7 +459,8 @@
     "rider-docker-context-folder-file-locked.md": "點部落舊文搬家，原發布日 2024-03-07，不是新文章",
     "rider-wsp-virtual-path-not-allowed.md": "點部落舊文搬家，原發布日 2024-01-04，不是新文章",
     "test-netconnection-check-tcp-port.md": "點部落舊文搬家，原發布日 2024-05-15，不是新文章",
-    "windows-terminal-add-git-bash.md": "點部落舊文搬家，原發布日 2024-02-19，不是新文章"
+    "windows-terminal-add-git-bash.md": "點部落舊文搬家，原發布日 2024-02-19，不是新文章",
+    "powershell-output-redirection.md": "點部落舊文搬家，原發布日 2024-03-26；此次改寫串流實測。"
   },
   "registration_baseline": "9a694f5d2a8f1721917b0a1ba683cb4f48f549f6"
 }
