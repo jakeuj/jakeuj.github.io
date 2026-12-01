@@ -1,37 +1,15 @@
-# FK
+# EF Core 一對一關聯的外鍵在哪一端
 
-絕對不需要設定關聯性兩次，一旦從主體開始，然後再從相依項目開始。
-此外，嘗試個別設定關聯性的主體和相依部分通常無法運作。
-選擇從一端或另一端設定每個關聯性，然後只撰寫組態程式代碼一次。
+假設每張訂單最多有一張收據，而每張收據都屬於一張訂單。收據資料表上的 `OrderId` 指回訂單；建立訂單時仍可暫時沒有收據。
 
-## 從子集合實體設定一對一關聯性
-
-```C#
-protected override void OnModelCreating(ModelBuilder modelBuilder)
-{
-    modelBuilder.Entity<Blog>()
-        .HasOne(e => e.Header)
-        .WithOne(e => e.Blog)
-        .HasForeignKey<BlogHeader>(e => e.BlogId)
-        .IsRequired();
-}
+```c#
+modelBuilder.Entity<Order>()
+    .HasOne(order => order.Receipt)
+    .WithOne(receipt => receipt.Order)
+    .HasForeignKey<Receipt>(receipt => receipt.OrderId)
+    .IsRequired();
 ```
 
-## 從主要實體設定一對多關聯性
+這段放在 `OnModelCreating`。從 `Order` 開始描述關聯，泛型參數 `Receipt` 則指出保存外鍵的實體。產生遷移後可核對三處：收據有不可為空的外鍵、外鍵參照訂單主鍵，以及同一筆訂單不會對應兩張收據的唯一性約束。
 
-```C#
-protected override void OnModelCreating(ModelBuilder modelBuilder)
-{
-    modelBuilder.Entity<BlogHeader>()
-        .HasOne(e => e.Blog)
-        .WithOne(e => e.Header)
-        .HasForeignKey<BlogHeader>(e => e.BlogId)
-        .IsRequired();
-}
-```
-
-### 再次提醒
-
-以上設定只要選其中一個來設定即可，不需要兩邊都設定。
-
-好像會在 Migration 時出現錯誤，類似 FK 重複建立甚麼的，所以只要選其中一個來設定即可。
+若訂單可以有多張收據，訂單端的巡覽屬性需要改成集合，並依一對多關聯重新設定。舊文兩段範例都使用 `WithOne`，其中一段的小標題誤寫成一對多，已在這裡更正。 [Microsoft 的一對一關聯文件](https://learn.microsoft.com/zh-tw/ef/core/modeling/relationships/one-to-one)

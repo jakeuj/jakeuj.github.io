@@ -1,13 +1,10 @@
-# Switch Account
+# 在同一台電腦切換 GitHub 帳號
 
-公司跟私人 Github 帳號混用時，會遇到存取公司 repo 但因為認證是私人帳號，導致找不到 repo 的情況
-
-這時可以使用以下方法切換帳號
-
-在 reomte repo 的 url 前加上帳號名稱
+瀏覽器看得到專案，GitHub CLI 卻找不到時，先確認目前使用的帳號以及遠端主機。若事先已在 GitHub CLI 登入兩個帳號，可以在自己的終端機切換。
 
 ```bash
-git remote set-url origin https://[username]@github.com/xxx/[repo].git
+gh auth switch --hostname github.com --user ACCOUNT_NAME
+gh api user --jq .login
 ```
 
-這樣就可以切換帳號了
+第二行只顯示目前帳號名稱，可用來核對切換結果。Git 提交裡的作者名稱、HTTPS 使用的認證工具與 SSH 使用的金鑰是不同設定；CLI 顯示正確帳號後，如果 Git 仍無法讀取儲存庫，再依實際連線方式排查。 [GitHub CLI 的帳號切換說明](https://cli.github.com/manual/gh_auth_switch)
