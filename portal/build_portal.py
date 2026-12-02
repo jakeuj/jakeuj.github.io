@@ -123,7 +123,10 @@ $css</style>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="./" aria-label="Jakeuj 首頁">
-      <img src="images/hatsune-miku-seeklogo.svg" alt="" width="70" height="30">
+      <picture>
+        <source type="image/webp" media="(max-resolution: 3dppx)" srcset="portal/brand-70.webp 1x, portal/brand-140.webp 2x, portal/brand-210.webp 3x">
+        <img src="images/hatsune-miku-seeklogo.svg" alt="" width="70" height="30">
+      </picture>
       <span>Jakeuj</span>
     </a>
     <nav class="site-nav" aria-label="主要導覽">
@@ -142,7 +145,7 @@ $css</style>
       <h1><span class="hero-name">Jakeuj 的</span><span class="accent">筆記</span>與<span class="accent">作品</span></h1>
       <div class="avatar">
         <picture>
-          <source type="image/webp" srcset="portal/avatar-96.webp 96w, portal/avatar-192.webp 192w, portal/avatar-256.webp 256w" sizes="(min-width: 768px) 174px, 62px">
+          <source type="image/webp" srcset="portal/avatar-96.webp 96w, portal/avatar-128.webp 128w, portal/avatar-192.webp 192w, portal/avatar-256.webp 256w" sizes="(min-width: 768px) 174px, 62px">
           <img src="portal/avatar-192.png" alt="Jakeuj 的初音頭像" width="192" height="192">
         </picture>
       </div>

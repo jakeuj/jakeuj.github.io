@@ -38,12 +38,15 @@
 
 ## 首頁圖片
 
-- 頭像：96／192／256px WebP（quality 85、method 6），192px PNG fallback。`sizes` 對應框內實際寬度：手機 62px、768px 以上 174px；保留寬高與 alt，避免載入時跳動。
+- 頁首標誌以 70 × 30 CSS px 顯示，提供 1×、2×、3× 的透明無損 WebP。超過 3 倍像素密度或瀏覽器不支援 WebP 時，使用 `images/hatsune-miku-seeklogo.svg`。
+- 頭像提供 96／128／192／256px WebP（quality 85、method 6）與 192px PNG fallback。`sizes` 對應框內實際寬度，手機為 62px，768px 以上為 174px。保留寬高與 alt，以維持載入時的版面。
 - 圖示：16／32／48px PNG favicon、180px PNG apple-touch-icon，宣告尺寸與實檔一致。
 - 分享圖：`portal/portal-og.png`，1200×630 PNG。只移除原圖完全不透明的 alpha 並無損壓縮，RGB 像素保持相同；文章繼續使用原本 `images/og-image.png`。
 - 原始 `Writerside/images/miku.png`、`og-image.png` 及頁首 SVG 不修改。
 
-以上為已提交的二進位資產，正式建置只用 Python 標準函式庫複製，不轉檔、不連網。需要更新素材時可在維護環境以 Pillow 產生：頭像以原圖副本 `thumbnail((size, size), Image.Resampling.BICUBIC)` 縮小，WebP 使用上述參數，PNG 使用 `optimize=True`；分享圖確認 alpha 全為 255 後 `convert("RGB")`，以相同 PNG 參數儲存。Pillow 不屬於建置或測試依賴。
+正式建置以 Python 標準函式庫複製預先產生的圖片。更新頁首標誌時，以 Chromium 將原始 SVG 渲染為 70 × 30 CSS px，按 1×、2×、3× 的裝置像素比例擷取透明 PNG，再用 Pillow 以 `lossless=True, quality=100, method=6` 儲存為 WebP。
+
+更新頭像時，以 Pillow 的 `thumbnail((size, size), Image.Resampling.BICUBIC)` 縮小原圖副本，WebP 使用上述頭像參數，PNG 使用 `optimize=True`。更新分享圖時，確認 alpha 全為 255 後執行 `convert("RGB")`，再以相同 PNG 參數儲存。
 
 ## 本機預覽與檢查
 

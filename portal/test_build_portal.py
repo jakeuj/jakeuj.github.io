@@ -270,10 +270,10 @@ class BuildPortalTest(unittest.TestCase):
         self.assertEqual((image["width"], image["height"]), ("192", "192"))
         fallback = (self.site / image["src"]).read_bytes()
         self.assertEqual(struct.unpack(">II", fallback[16:24]), (192, 192))
-        source = page.find("source", type="image/webp")[0]
+        (source,) = [item for item in page.find("source", type="image/webp") if "sizes" in item]
         self.assertEqual(source["sizes"], "(min-width: 768px) 174px, 62px")
         candidates = source["srcset"].split(", ")
-        self.assertEqual([c.split()[1] for c in candidates], ["96w", "192w", "256w"])
+        self.assertEqual([c.split()[1] for c in candidates], ["96w", "128w", "192w", "256w"])
         for candidate in candidates:
             blob = (self.site / candidate.split()[0]).read_bytes()
             self.assertEqual((blob[:4], blob[8:12]), (b"RIFF", b"WEBP"))
@@ -289,6 +289,27 @@ class BuildPortalTest(unittest.TestCase):
         self.assertEqual(page.find("meta", property="og:image:type")[0]["content"], "image/png")
         self.assertEqual(page.find("meta", property="og:image:width")[0]["content"], "1200")
         self.assertEqual(page.find("meta", property="og:image:height")[0]["content"], "630")
+
+    def test_brand_images_match_advertised_densities(self):
+        page = self.built_page()
+        (fallback,) = page.find("img", src="images/hatsune-miku-seeklogo.svg")
+        self.assertEqual((fallback["width"], fallback["height"]), ("70", "30"))
+        (source,) = page.find("source", type="image/webp", media="(max-resolution: 3dppx)")
+        self.assertEqual(source["srcset"].split(", "), [
+            "portal/brand-70.webp 1x",
+            "portal/brand-140.webp 2x",
+            "portal/brand-210.webp 3x",
+        ])
+        for density in (1, 2, 3):
+            width, height = 70 * density, 30 * density
+            with self.subTest(density=density):
+                blob = (self.site / "portal" / f"brand-{width}.webp").read_bytes()
+                self.assertEqual((blob[:4], blob[8:16], blob[20]), (b"RIFF", b"WEBPVP8L", 0x2F))
+                # VP8L stores the width and height minus one in two 14-bit fields.
+                dimensions = int.from_bytes(blob[21:25], "little")
+                encoded_width = (dimensions & 0x3FFF) + 1
+                encoded_height = ((dimensions >> 14) & 0x3FFF) + 1
+                self.assertEqual((encoded_width, encoded_height), (width, height))
 
     def test_build_uses_only_local_inputs(self):
         expected = sum(build_portal.on_main_host(s) for s in build_portal.load_sites()["sites"])
