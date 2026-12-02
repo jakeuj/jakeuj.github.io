@@ -18,7 +18,7 @@ from pathlib import Path
 import shutil
 from string import Template
 import sys
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 PORTAL = Path(__file__).resolve().parent
@@ -138,49 +138,48 @@ $css</style>
 <main id="main" tabindex="-1">
   <div class="hero">
     <div class="wrap hero-grid">
-      <div>
-        <h1>Jakeuj 的<span class="accent">筆記</span>與<span class="accent">作品</span></h1>
-        <p class="lead">工作上遇到的 .NET、ABP、Azure、Docker、AI 工具與 macOS 問題，整理成可以直接照做的筆記；下班後做的遊戲中文化、插件與瀏覽器小工具，也都從這裡進去。</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="default.html">閱讀技術筆記</a>
-          <a class="btn btn-ghost" href="#projects">看看作品</a>
-        </div>
-      </div>
+      <h1><span class="hero-name">Jakeuj 的</span><span class="accent">筆記</span>與<span class="accent">作品</span></h1>
       <div class="avatar">
         <picture>
-          <source type="image/webp" srcset="portal/avatar-96.webp 96w, portal/avatar-192.webp 192w, portal/avatar-256.webp 256w" sizes="(min-width: 768px) 174px, 78px">
+          <source type="image/webp" srcset="portal/avatar-96.webp 96w, portal/avatar-192.webp 192w, portal/avatar-256.webp 256w" sizes="(min-width: 768px) 174px, 62px">
           <img src="portal/avatar-192.png" alt="Jakeuj 的初音頭像" width="192" height="192">
         </picture>
+      </div>
+      <p class="lead">.NET、ABP、Azure、Docker、AI 與 macOS 筆記。也分享遊戲中文化、插件和瀏覽器工具。</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="default.html">閱讀技術筆記</a>
+        <a class="btn btn-ghost" href="#projects">看看作品</a>
       </div>
     </div>
   </div>
 
-  <section id="notes" aria-labelledby="notes-title">
+  <section id="notes" aria-labelledby="notes-title" tabindex="-1">
     <div class="wrap">
       <div class="section-head">
         <h2 id="notes-title">技術筆記</h2>
-        <p>實作、部署與排錯紀錄，持續更新。</p>
       </div>
       <div class="notes-grid">
-        <div class="panel notes-intro">
-          <h3><a href="default.html">Jakeuj 筆記本</a></h3>
-          <p>依主題分類的公開知識庫，每篇都記錄環境、步驟與驗證方式。</p>
-          <ul class="chips" aria-label="筆記主題">
-$topics
-          </ul>
-          <p class="more"><a href="recent-posts.html">依日期瀏覽所有文章</a> · <a href="feed.xml">RSS 訂閱</a></p>
-        </div>
         <div class="panel latest">
           <h3>最新文章</h3>
-          <ol class="posts">
+          <ol class="posts" role="list">
 $latest
           </ol>
+          <ul class="post-links" role="list">
+            <li><a href="recent-posts.html">依日期瀏覽所有文章</a></li>
+            <li><a href="feed.xml">RSS 訂閱</a></li>
+          </ul>
+        </div>
+        <div class="panel notes-topics">
+          <h3 id="topics-title">筆記主題</h3>
+          <ul class="chips" aria-labelledby="topics-title" role="list">
+$topics
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="projects" aria-labelledby="projects-title">
+  <section id="projects" aria-labelledby="projects-title" tabindex="-1">
     <div class="wrap">
       <div class="section-head">
         <h2 id="projects-title">作品與工具</h2>
@@ -343,11 +342,15 @@ def render_latest(posts):
 
 
 def render_categories(data):
+    links = []
     blocks = []
     for cat in data["categories"]:
         sites = [s for s in data["sites"] if s["category"] == cat["id"]]
         if not sites:
             continue
+        target = f'cat-{cat["id"]}'
+        name = esc(cat["name"])
+        links.append(f'        <li><a href="#{quote(target, safe="")}">{name}</a></li>')
         cards = []
         for s in sites:
             href = urlsplit(s["url"]).path if on_main_host(s) else s["url"]
@@ -362,13 +365,22 @@ def render_categories(data):
                 "          </article>"
             )
         blocks.append(
-            f'      <div class="category" id="cat-{esc(cat["id"])}">\n'
-            f'        <h3>{esc(cat["name"])}</h3>\n'
+            '      <div class="category">\n'
+            f'        <h3 id="{esc(target)}" tabindex="-1">{name}</h3>\n'
             f'        <p>{esc(cat["description"])}</p>\n'
             '        <div class="cards">\n' + "\n".join(cards) + "\n        </div>\n"
             "      </div>"
         )
-    return "\n".join(blocks)
+    if not links:
+        return ""
+    return "\n".join([
+        '      <nav class="category-nav" aria-label="作品分類">',
+        '        <ul class="chips">',
+        *links,
+        "        </ul>",
+        "      </nav>",
+        *blocks,
+    ])
 
 
 def render_jsonld(data):

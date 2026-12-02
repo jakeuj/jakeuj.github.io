@@ -34,9 +34,11 @@
 
 首頁以單一 `@graph` 串聯 `WebSite`、`Person`、專案 `ItemList`。`WebSite.publisher` 指向作者，`mainEntity` 指向專案清單。項目依畫面分類與卡片順序產生，只列出網址主機為 `jakeuj.com` 的站；`numberOfItems` 與連續的 `position` 同步計算。這是目錄內容的描述，不代表專案可被索引：Evennia 仍可列在目錄，但不加入 sitemap 或 robots 宣告。
 
+作品目錄依 `categories` 的順序顯示有作品的分類，連結指向各分類標題的 `#cat-<id>`，可直接分享該網址。
+
 ## 首頁圖片
 
-- 頭像：96／192／256px WebP（quality 85、method 6），192px PNG fallback。`sizes` 對應框內實際寬度：手機 78px、768px 以上 174px；保留寬高與 alt，避免載入時跳動。
+- 頭像：96／192／256px WebP（quality 85、method 6），192px PNG fallback。`sizes` 對應框內實際寬度：手機 62px、768px 以上 174px；保留寬高與 alt，避免載入時跳動。
 - 圖示：16／32／48px PNG favicon、180px PNG apple-touch-icon，宣告尺寸與實檔一致。
 - 分享圖：`portal/portal-og.png`，1200×630 PNG。只移除原圖完全不透明的 alpha 並無損壓縮，RGB 像素保持相同；文章繼續使用原本 `images/og-image.png`。
 - 原始 `Writerside/images/miku.png`、`og-image.png` 及頁首 SVG 不修改。

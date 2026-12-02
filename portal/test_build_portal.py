@@ -271,7 +271,7 @@ class BuildPortalTest(unittest.TestCase):
         fallback = (self.site / image["src"]).read_bytes()
         self.assertEqual(struct.unpack(">II", fallback[16:24]), (192, 192))
         source = page.find("source", type="image/webp")[0]
-        self.assertEqual(source["sizes"], "(min-width: 768px) 174px, 78px")
+        self.assertEqual(source["sizes"], "(min-width: 768px) 174px, 62px")
         candidates = source["srcset"].split(", ")
         self.assertEqual([c.split()[1] for c in candidates], ["96w", "192w", "256w"])
         for candidate in candidates:
@@ -301,6 +301,8 @@ class BuildPortalTest(unittest.TestCase):
         page = self.built_page()
         self.assertEqual(page.find("main", id="main")[0]["tabindex"], "-1")
         self.assertEqual(len(page.find("a", href="#main")), 1)
+        for target in ("notes", "projects"):
+            self.assertEqual(page.find("section", id=target)[0]["tabindex"], "-1")
         self.assertEqual(len(page.find("h1")), 1)
         previous = 0
         for tag, _ in page.tags:
@@ -315,6 +317,27 @@ class BuildPortalTest(unittest.TestCase):
         self.assertEqual(avatar["alt"], "Jakeuj 的初音頭像")
         brand = page.find("img", src="images/hatsune-miku-seeklogo.svg")[0]
         self.assertEqual(brand["alt"], "")
+
+    def test_category_navigation_follows_visible_heading_order(self):
+        data = build_portal.load_sites()
+        data["categories"].reverse()
+        data["categories"].insert(1, {"id": "empty", "name": "空分類", "description": ""})
+        page = Page(build_portal.render_page(data, [], 2026))
+        self.assertEqual(len(page.find("nav", **{"aria-label": "作品分類"})), 1)
+
+        used = {site["category"] for site in data["sites"]}
+        targets = [f'cat-{category["id"]}' for category in data["categories"] if category["id"] in used]
+        links = [a["href"] for a in page.find("a") if a.get("href", "").startswith("#cat-")]
+        self.assertEqual(links, [f"#{target}" for target in targets])
+        headings = [h for h in page.find("h3") if h.get("id", "").startswith("cat-")]
+        self.assertEqual([h["id"] for h in headings], targets)
+        self.assertTrue(all(h["tabindex"] == "-1" for h in headings))
+
+    def test_omits_category_navigation_when_there_are_no_projects(self):
+        data = build_portal.load_sites()
+        data["sites"] = []
+        page = Page(build_portal.render_page(data, [], 2026))
+        self.assertEqual(page.find("nav", **{"aria-label": "作品分類"}), [])
 
     def test_evennia_stays_visible_without_crawl_or_sitemap_rules(self):
         page = self.built_page()
