@@ -77,6 +77,7 @@ TOGGLE_SCRIPT = """(function () {
     else if (systemTheme.addListener) systemTheme.addListener(label);
   }
   label();
+  btn.disabled = false;
 })();"""
 
 PAGE = Template("""<!DOCTYPE html>
@@ -130,7 +131,7 @@ $css</style>
       <a href="#projects">作品</a>
       <a href="$github">GitHub</a>
     </nav>
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切換深淺色模式">
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切換深淺色模式" disabled>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>
     </button>
   </div>

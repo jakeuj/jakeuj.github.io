@@ -318,6 +318,11 @@ class BuildPortalTest(unittest.TestCase):
         brand = page.find("img", src="images/hatsune-miku-seeklogo.svg")[0]
         self.assertEqual(brand["alt"], "")
 
+    def test_theme_toggle_is_disabled_before_scripts_run(self):
+        page = self.built_page()
+        (button,) = page.find("button", id="theme-toggle")
+        self.assertIn("disabled", button)
+
     def test_category_navigation_follows_visible_heading_order(self):
         data = build_portal.load_sites()
         data["categories"].reverse()

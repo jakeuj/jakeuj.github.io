@@ -141,6 +141,8 @@ a:hover { color: var(--primary-hover); }
   cursor: pointer;
   flex: none;
 }
+/* Reserve the button's space until the theme script enables it. */
+.theme-toggle:disabled { visibility: hidden; }
 .theme-toggle:hover { border-color: var(--primary); color: var(--primary); }
 .theme-toggle svg { width: 18px; height: 18px; }
 
