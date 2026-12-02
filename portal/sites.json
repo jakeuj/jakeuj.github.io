@@ -62,7 +62,7 @@
     },
     {
       "slug": "edge-attendance-tracker",
-      "name": "技嘉出勤時間追蹤器",
+      "name": "出勤時間追蹤器",
       "description": "Microsoft Edge 擴充套件，顯示當日打卡、預計下班時間與剩餘時間。",
       "category": "tools",
       "url": "https://jakeuj.com/edge-attendance-tracker/",
