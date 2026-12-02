@@ -1,6 +1,6 @@
 ---
 name: jakeuj-portal
-description: jakeuj.com 入口首頁與 /<repo>/ 專案站。修改 portal/（sites.json 卡片、分類、作者資料、版面、圖片）；把 GitHub Pages 專案加進 jakeuj.com、改名、下線或恢復舊子網域；首頁建置、部署或線上驗證失敗時使用。寫 Writerside 文章用 writerside 技能。
+description: 維護 jakeuj.com 入口首頁的版面、響應式導覽、作品分類、卡片、作者資料與圖片。用於 GitHub Pages 專案站的新增、搬遷、改名、下線或恢復，以及入口首頁的建置、部署與線上驗證。寫 Writerside 文章用 writerside 技能。
 ---
 
 # jakeuj.com 首頁與專案站
@@ -21,7 +21,7 @@ description: jakeuj.com 入口首頁與 /<repo>/ 專案站。修改 portal/（si
 
 ## 檔案
 
-- `portal/README.md`：`sites.json` 欄位、`person`、首頁圖片、本機預覽方式的唯一說明。改到欄位或建置行為時同步改它。
+- `portal/README.md`：`sites.json` 欄位、分類連結、作者資料、首頁圖片與本機預覽的說明。改到欄位、建置行為或頭像顯示尺寸時同步更新。
 - `portal/build_portal.py`：只用 Python 標準函式庫、離線、跑兩次結果相同。產生 `index.html`、舊 repo 名稱的 noindex 轉址頁，並把首頁加進 `sitemap.xml`、把專案 sitemap 與 `Disallow` 加進 `robots.txt`。
 - `portal/portal.css` 建置時內嵌；`portal/assets/` 是預先產生的二進位圖片，建置只複製。
 - `portal/test_build_portal.py`：所有行為都有測試，改程式就補測試。
@@ -29,14 +29,16 @@ description: jakeuj.com 入口首頁與 /<repo>/ 專案站。修改 portal/（si
 
 ## 工作規則
 
-- **另開 worktree**：主 checkout 常有使用者還沒 commit 的筆記修改。每次都從 `origin/master` 開 worktree，例如 `git worktree add ../writerside-<task> -b <branch> origin/master`，做完移除 worktree 和分支。
+- **另開 worktree**：主 checkout 常有使用者還沒 commit 的筆記修改。新變更從 `origin/master` 開 worktree，例如 `git worktree add ../writerside-<task> -b codex/<task> origin/master`。接續同一個未發布的變更時沿用原 worktree，保留審閱用的分支與 commit。
 - **push 就是上線**：push 到 master 會觸發部署，條件是 `deploy.yml` 的 paths 白名單（`portal/**` 但不含 `portal/**/*.md`、`Writerside/**`、`data/posts.json` 等）。任務沒說要上線時，停在分支 commit，把摘要交給使用者。
 - **共用圖片不覆蓋**：`Writerside/images/miku.png` 也被 `Writerside/cfg/buildprofiles.xml` 使用。首頁要的新圖片用新檔名放進 `portal/assets/`。
 - **相容性**：`sites.json` 只新增選填欄位，在 `load_sites()` 驗證並寫進 `portal/README.md`，舊資料不改也要能建置。
 
 ## 流程
 
-- **改首頁**（卡片、分類、作者資料、版面、圖片）：讀 `portal/README.md` 和要改的函式與測試 → 修改 → 跑本機檢查 → 動到畫面時用 README 的暫存目錄方式建置預覽，375、768、1280 三種寬度各看淺色和深色。
+- **改首頁**：讀 `portal/README.md` 和相關函式與測試，修改後跑本機檢查。動到畫面時，依 README 建置暫存預覽，在 375、768、1280px 分別檢查淺色和深色。
+- **改首屏或導覽**：在 375 × 667 的手機視窗確認筆記入口、作品入口和第一篇最新文章標題都完整可見。另測 320px 與瀏覽器放大 200%，確認文字和控制項完整顯示，頁面沒有水平溢出。
+- **改分類導覽**：以 `sites.json` 同步產生分類連結與標題，維持 `#notes`、`#projects` 與 `#cat-<id>` 可分享。用原生錨點，直接載入含錨點的網址並以鍵盤操作，確認標題不被固定頁首遮住。停用 JavaScript 再測分類導覽。改卡片互動時，分別驗證作品入口與 GitHub 原始碼連結的點擊和聚焦。
 - **新增、搬入、改名、下線、恢復專案站**：讀 [project-site.md](references/project-site.md)，照其中對應段落做完專案 repo 和本 repo 兩邊。
 
 ## 驗證
