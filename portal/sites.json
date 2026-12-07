@@ -184,6 +184,14 @@
       "sitemap": true
     },
     {
+      "slug": "seal-echo-tw",
+      "name": "Seal Echo TW｜台服聖印回音提示",
+      "description": "《魔獸世界：永恆》懲戒聖騎士的繁中插件。點出「解印之怒」後，提示何時在命令聖印與正義聖印之間切換，並顯示回音層數、聖印剩餘時間和快捷鍵。",
+      "category": "games",
+      "url": "https://www.curseforge.com/wow/addons/seal-echo-tw/",
+      "repo": "SealEchoTW"
+    },
+    {
       "slug": "nevergrind-online",
       "name": "Nevergrind Online 攻略 DB 繁中版",
       "description": "整理職業、裝備、符文、配方、地城與來源索引，方便查攻略並對照原站資料。",
