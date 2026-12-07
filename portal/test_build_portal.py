@@ -187,9 +187,9 @@ class BuildPortalTest(unittest.TestCase):
         second["url"] = "https://jakeuj.com.example.org/"
         projects = json.loads(build_portal.render_jsonld(data))["@graph"][2]
         expected = [s["url"] for c in data["categories"] for s in data["sites"]
-                    if s["category"] == c["id"] and s not in (first, second)]
+                    if s["category"] == c["id"] and s["url"].startswith("https://jakeuj.com/")]
         self.assertEqual([e["url"] for e in projects["itemListElement"]], expected)
-        self.assertEqual(projects["numberOfItems"], len(data["sites"]) - 2)
+        self.assertEqual(projects["numberOfItems"], len(expected))
         self.assertEqual([e["position"] for e in projects["itemListElement"]], list(range(1, len(expected) + 1)))
 
     def test_jsonld_handles_no_main_host_projects(self):
