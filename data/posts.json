@@ -1,6 +1,12 @@
 {
   "posts": [
     {
+      "topic": "microsoft-copilot-studio.md",
+      "url": "https://jakeuj.com/microsoft-copilot-studio.html",
+      "published": "2026-12-09",
+      "date_basis": "建立筆記日期；2026-12-09，依 Microsoft Learn 與 Microsoft 官方公告整理 Copilot 產品、Agent 帳號與管理員開通條件；正式 URL 已依 Writerside 建置產物的 og:url 核對"
+    },
+    {
       "topic": "sshuttle-bypass-restricted-network-via-linux-host.md",
       "url": "https://jakeuj.com/sshuttle-bypass-restricted-network-via-linux-host.html",
       "published": "2026-11-13",
