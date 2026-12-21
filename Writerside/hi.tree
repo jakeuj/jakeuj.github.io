@@ -25,6 +25,7 @@
         <toc-element toc-title="AI">
             <toc-element topic="microsoft-copilot-studio.md" toc-title="Copilot Studio Agent 帳號與開通"/>
             <toc-element topic="claude-max-team-monthly-api-credits.md" toc-title="Claude Max/Team 每月 API 額度"/>
+            <toc-element topic="orca-pi-omp-splash-qwen4.md" toc-title="Orca、Pi 與 OMP 跑本機 Qwen4"/>
             <toc-element topic="omlx-claude-code-desktop-setup.md" toc-title="oMLX 設定 Claude Code Desktop"/>
             <toc-element topic="omlx-ornith-codex-settings.md" toc-title="oMLX Ornith Codex 設定"/>
             <toc-element topic="auggie-mcp-guide.md"/>
