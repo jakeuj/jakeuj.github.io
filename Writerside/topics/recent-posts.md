@@ -10,7 +10,7 @@
 
 - [在 Orca 用 Pi 和 OMP 跑本機 Qwen4，實測 Splash 並行效能](orca-pi-omp-splash-qwen4.md) — 2026-12-21
 
-  在 Orca 設定 Pi 與 Oh My Pi 的預設模型和思考強度，用 C# 驗證 LSP、Hashline 與子代理，再看 M4 Max 上的 Splash 同時處理兩個請求能省多少時間。
+  用架構圖看懂 Mac 與 Windows 上的 Orca、Pi 和 OMP 如何共用 Splash 的 Qwen4，設定思考強度與 Python、TypeScript 7 的 LSP，並比較 M4 Max 同時處理兩個請求的效能。
 
 - [Microsoft Copilot 與 Copilot Studio 的 Agent 帳號及開通指南](microsoft-copilot-studio.md) — 2026-12-09
 
