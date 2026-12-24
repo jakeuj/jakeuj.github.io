@@ -1,10 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 524" width="1400" height="1048" role="img" aria-labelledby="title desc" lang="zh-Hant">
   <title id="title">Mac 和 Windows 各自執行代理，共用 Mac 的 Qwen4</title>
-  <desc id="desc">在任一台電腦上，Orca 啟動 Pi 或 OMP，代理在當地讀寫檔案和執行測試。OMP 可在 Mac 用 TypeScript 7 分析 Miku，或在 Windows 用 Pyright 分析 H3 的 Python 程式。Mac 走本機 HTTP，Windows 透過 WireGuard 上的 HTTPS 入口，兩端共用同一台 Mac 上 Splash 的兩個推論名額。</desc>
+  <desc id="desc">在任一台電腦上，Orca 啟動 Pi 或 OMP，代理在當地讀寫檔案和執行測試。OMP 可透過當地的語言伺服器分析程式碼。Mac 走本機 HTTP，Windows 透過 WireGuard 上的 HTTPS 入口，兩端共用同一台 Mac 上 Splash 的兩個推論名額。</desc>
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif; fill: #152c43 }
     .device { font-size: 29px; font-weight: 750 }
-    .project { font-size: 20px; font-weight: 550 }
     .agent { font-size: 24px; font-weight: 700; fill: #fff }
     .label { font-size: 22px; font-weight: 600 }
     .route { font-size: 22px; font-weight: 700 }
@@ -23,8 +22,7 @@
       <rect x="5" y="1" width="48" height="32" rx="4" fill="#d7f5ec"/>
       <path d="M5 33 0 40h58l-5-7M21 11l6 6-6 6m11 0h7"/>
     </g>
-    <text x="94" y="35" class="device mac">Mac</text>
-    <text x="94" y="62" class="project">Snow Miku 外掛</text>
+    <text x="94" y="53" class="device mac">Mac</text>
     <rect x="14" y="79" width="300" height="49" rx="10" fill="#007568"/>
     <text x="40" y="112" class="agent">Orca</text>
     <path class="icon" stroke="#a3f6df" d="M113 103h30m-8-8 8 8-8 8"/>
@@ -32,7 +30,7 @@
     <path class="wire" stroke="#60a89b" d="M43 129v105m0-71h27m-27 44h27"/>
     <g fill="#007568"><circle cx="43" cy="163" r="4.5"/><circle cx="43" cy="207" r="4.5"/></g>
     <text x="81" y="171" class="label">檔案、Git、測試</text>
-    <text x="81" y="215" class="label mac">LSP · TS 7、Pyright</text>
+    <text x="81" y="215" class="label mac">LSP 語言分析</text>
   </g>
   <g transform="translate(358 14)">
     <rect width="328" height="234" rx="16" fill="#fff" stroke="#c6d5f7" stroke-width="1.5"/>
@@ -41,8 +39,7 @@
       <rect x="45" y="0" width="13" height="39" rx="2.5"/>
       <path d="M20 31v8m-10 0h20M50 7h3M50 12h3M10 12l5 5-5 5m11 0h7"/>
     </g>
-    <text x="94" y="35" class="device win">Windows</text>
-    <text x="94" y="62" class="project">H3 的 Python 工具</text>
+    <text x="94" y="53" class="device win">Windows</text>
     <rect x="14" y="79" width="300" height="49" rx="10" fill="#305cbd"/>
     <text x="40" y="112" class="agent">Orca</text>
     <path class="icon" stroke="#d0e4ff" d="M113 103h30m-8-8 8 8-8 8"/>
@@ -50,7 +47,7 @@
     <path class="wire" stroke="#88a7e6" d="M43 129v105m0-71h27m-27 44h27"/>
     <g fill="#305cbd"><circle cx="43" cy="163" r="4.5"/><circle cx="43" cy="207" r="4.5"/></g>
     <text x="81" y="171" class="label">檔案、Git、測試</text>
-    <text x="81" y="215" class="label win">LSP · Pyright（選配）</text>
+    <text x="81" y="215" class="label win">LSP 語言分析</text>
   </g>
   <!-- Requests and streamed replies use the same connection. -->
   <g class="wire" stroke-width="3">
@@ -58,7 +55,7 @@
     <path stroke="#305cbd" d="M401 257v85m-9-76 9-9 9 9m-18 67 9 9 9-9"/>
   </g>
   <text class="route mac" x="94" y="292">本機 HTTP</text>
-  <text class="sub" x="94" y="322">localhost:8011</text>
+  <text class="sub" x="94" y="322">免驗證</text>
   <text class="route win" x="438" y="292">WireGuard ＋ HTTPS</text>
   <text class="sub" x="438" y="322">驗證憑證與金鑰</text>
   <g transform="translate(14 351)">
@@ -67,7 +64,7 @@
       <rect x="5" y="5" width="24" height="24" rx="4"/>
       <path d="M11 0v5m12-5v5M11 29v5m12-5v5M0 11h5m-5 12h5m24-12h5m-5 12h5M12 12h10v10H12z" stroke-width="2.2"/>
     </g>
-    <text x="74" y="45" class="white" font-size="24" font-weight="700">同一台 Mac · M4 Max</text>
+    <text x="74" y="45" class="white" font-size="24" font-weight="700">同一台 Mac</text>
     <g fill="#83ead0"><circle cx="398" cy="36" r="6"/><circle cx="416" cy="36" r="6"/></g>
     <text x="435" y="44" font-size="21" font-weight="600" style="fill:#a8f5de">共用 2 個推論名額</text>
     <path stroke="#3c566e" stroke-width="1.5" d="M24 68h624"/>
